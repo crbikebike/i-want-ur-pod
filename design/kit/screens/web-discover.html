@@ -323,7 +323,7 @@ const views = {
     };
   },
   shows() {
-    const front = ['crime-junkie', 'serial', 'the-daily', 'the-joe-rogan-experience', 'this-american-life', 'smartless', 'dateline-nbc', 'stuff-you-should-know', 'radiolab', 'call-her-daddy', 'planet-money', '99-invisible', 'my-favorite-murder-with-karen-kilgariff-and-georgia-hardstark', 'dan-carlin-s-hardcore-history', 'how-i-built-this-with-guy-raz', 'casefile-true-crime', 'huberman-lab', 'the-rest-is-history', 'pod-save-america', 'criminal'].map(s => known(s) ? s : (bridges.find(b => b.s.replace(/-/g, '') === s.replace(/-/g, '')) || {}).s).filter(Boolean);
+    const front = ['crime-junkie', 'serial', 'the-daily', 'the-joe-rogan-experience', 'this-american-life', 'smartless', 'dateline-nbc', 'stuff-you-should-know', 'radiolab', 'call-her-daddy', 'planet-money', '99-invisible', 'my-favorite-murder-with-karen-kilgariff-and-georgia-hardstark', 'dan-carlins-hardcore-history', 'how-i-built-this-with-guy-raz', 'casefile-true-crime', 'huberman-lab', 'the-rest-is-history', 'pod-save-america', 'criminal'].map(s => known(s) ? s : (bridges.find(b => b.s.replace(/-/g, '') === s.replace(/-/g, '')) || {}).s).filter(Boolean);
     const all = [...bridges.map(b => b.s), ...Object.keys(shows)];
     wizard(`<h1>Any favorite shows?</h1><p class="sub">Big shows count too. We’ll find stories that fit.</p>
       <label class="search">${svg(I.find, 20)}<input type="search" placeholder="Search a show" aria-label="Search a show" autocomplete="off"></label><div class="picks"></div>`, 'Next');
@@ -341,7 +341,7 @@ const views = {
     st.done = true; keep();
     app.innerHTML = head('For you') + `<main class="page"><h1>Your shows are here</h1><p class="sub">${answered() ? 'Save the ones that grab you. Open one to see what it’s about.' : 'You skipped the questions, so here are some we love.'}</p>
       ${shelves().map(s => `<section class="shelf"><h2>${esc(s.h)}</h2>${s.why ? `<p>${esc(s.why)}</p>` : ''}<div class="rail">${s.ids.map(pod).join('')}</div></section>`).join('')}
-      <section class="bigcta g0"><div><h2>Keep digging</h2><p>All 280 shows, sorted into ${themes.length} kinds of story.</p></div><button class="white" data-go="feed">Explore by theme</button></section></main>`; wire();
+      <section class="bigcta g0"><div><h2>Keep digging</h2><p>All ${Object.keys(shows).length} shows, sorted into ${themes.length} kinds of story.</p></div><button class="white" data-go="feed">Explore by theme</button></section></main>`; wire();
   },
   saved() {
     app.innerHTML = head('Saved') + `<main class="page"><h1>Saved shows</h1>${st.saved.length ? `<div class="grid">${st.saved.map(pod).join('')}</div>` : `<p class="sub">Nothing saved yet. Explore a theme and swipe right on anything that grabs you.</p><button class="btn" data-go="feed" style="margin-top:22px">Explore by theme</button>`}

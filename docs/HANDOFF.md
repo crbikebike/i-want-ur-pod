@@ -13,24 +13,17 @@ file.
 | 2 — admin workbench | closed |
 | 3 — deep labelling | **closed 2026-08-05, merged to `main` (`811422e`)** — record in `HANDOFF-phase3.md` |
 | 4 — hfab publisher | **deferred by decision** — stub at `specs/phase-4-hfab-publisher.md` |
-| 5 — the web app | **Job 1 built, waiting for approval.** See *Phase 5, exactly where it stopped* below |
+| 5 — the web app | **Job 2 in progress.** See *Phase 5, exactly where it stopped* below |
 
 Branch: `feat/catalog-workbench`, in sync with origin, merged into `main`. Both pushed.
 
 ## Phase 5, exactly where it stopped
 
-Spec approved 2026-12-28: `specs/phase-5-web-app.md`. Branch `feat/web-app`.
-Job 1 (mockups and bridge list) is built and waiting at **Stop 1**. No app code until the
-user approves these:
+Spec: `specs/phase-5-web-app.md`. Branch `feat/web-app`. Job 1 was approved 2026-12-28.
+Job 2 is in progress: `catalog/build/export_site.py`, then the Expo app in `app/`. It ends at
+Stop 2, when the user tries it on their phone over the private hfab link.
 
-- `design/kit/screens/web-discover.html`: the clickable mockup, phone and desktop.
-- `design/kit/screens/web-bridge-review.html`: 110 popular shows with their matches, plus
-  the theme lines. Data in `catalog/build/bridges.json` and `design/kit/data/web-copy.json`.
-- Whether deck cards show the description (current mockup) or the older pitch line. Add
-  `&pitch=why` to a mockup address to see the pitch.
-
-After editing either data file, run `python3 design/kit/build-web-discover.py`. Next is
-Job 2: the exporter, then the Expo app.
+Host: GitHub Pages under `/i-want-ur-pod`, turned on only after Stop 5.
 
 ## The catalog, in one paragraph
 

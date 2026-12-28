@@ -1,10 +1,10 @@
 # Phase 5: web app
 
-**Status: approved 2026-12-28. Job 1 in progress.**
+**Status: Job 1 approved 2026-12-28. Job 2 in progress.**
 
 ## Context
 
-The catalog is built: 280 kept shows, 30,849 episodes, 1,809 arcs (multi-episode stories).
+The catalog is built: 275 kept shows, 29,215 episodes, 1,733 arcs (multi-episode stories).
 Only the private admin tool can show it. This plan is Phase 5 in `docs/PROGRAM.md`: a
 public website where a stranger finds a story-driven show within 3 minutes. The same code
 builds the phone apps later.
@@ -33,6 +33,11 @@ Approving this plan approves these.
 3. **Episode descriptions are not published in our files.** `.gitignore` marks them as
    other people's copyrighted text. Show pages read them from the live feed instead. Shows
    that link out have episode titles, dates and arcs, but no episode descriptions.
+
+## Job 1 decisions
+
+- The approved design is `design/kit/screens/web-discover.html`, not `first-run.html`.
+- Deck cards show the show's description. The older pitch is the fallback.
 
 ## Approach
 
@@ -70,7 +75,7 @@ Each job ends with a stop. The next job waits for your OK.
 
 ### Job 2: go from first visit to a saved show (the big checkpoint)
 
-- **2.1** The export produces clean data. *Done when* it holds 280 kept shows and 30 themes,
+- **2.1** The export produces clean data. *Done when* it holds 275 kept shows and 30 themes,
   and no cut or suspect show appears anywhere, including in bridge matches. The database
   has 741 links pointing at shows that aren't kept, so tests must cover this.
 - **2.2** I say which app I use. *Done when* Pocket Casts and Overcast users can import a
@@ -134,14 +139,16 @@ Desktop mockups for the show page come first, with a quick approval.
 
 ## Hosting
 
-The build is a folder of plain files, so any host works. Until you choose, it runs on hfab,
-private to Tailscale, and is listed in `~/.claude/daemons.json`. To go public from hfab:
+Decided 2026-12-28: GitHub Pages, no custom domain. The address will be
+`https://crbikebike.github.io/i-want-ur-pod/`, so every link and asset must work under the
+`/i-want-ur-pod` path.
 
-- **Tailscale Funnel:** you'd enable it for this machine first. The address is
-  `hfab.tailfa3bf9.ts.net`, not your own domain.
-- **Cloudflare Tunnel:** works with your own domain. `cloudflared` isn't installed yet.
+hfab builds the site, because the catalog file is never committed. One command builds it,
+runs the checks and pushes the folder to a `gh-pages` branch. Pages stays off until Stop 5.
+Until then test builds run on hfab, private to Tailscale.
 
-Either one makes the site go down when hfab does. Moving to Cloudflare later is a file copy.
+GitHub Pages can't be used as free hosting for an online business. Paid features would mean
+moving the folder to another host.
 
 ## Files
 
