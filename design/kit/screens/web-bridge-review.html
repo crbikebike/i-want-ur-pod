@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- @dsCard group="Web" -->
+<!-- Review page, not product UI: every popular show and the 3 catalog shows it leads to, plus
+     the theme hooks. Data: ../build-web-discover.py -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bridge list review</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#F2F1F6,#0E0B12); --card: light-dark(#fff,#1C1722); --text: light-dark(#1A1420,#F8F3EF); --dim: light-dark(#5F5567,#ABA1B4); }
+* { box-sizing: border-box; margin: 0; padding: 0; } body { background: var(--bg); color: var(--text); font: 1rem/1.45 Roboto, system-ui, sans-serif; max-width: 860px; margin: auto; padding: 28px 16px 80px; }
+h1, h2 { font-family: "IBM Plex Mono", monospace; letter-spacing: -.03em; line-height: 1.15; } h2 { margin: 44px 0 14px; } .dim { color: var(--dim); } h1 + p { margin: 10px 0 22px; }
+article { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 12px; display: grid; grid-template-columns: 72px 1fr; gap: 6px 14px; } article > img { width: 72px; height: 72px; border-radius: 13px; }
+article b { font-size: 1.1rem; } .to { grid-column: 1 / 3; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 8px; font-size: .92rem; font-weight: 700; line-height: 1.25; } .to img, .to i { display: block; width: 64px; height: 64px; border-radius: 11px; margin-bottom: 6px; background: linear-gradient(140deg,#7C6BFF,#34E0C4); }
+li { list-style: none; background: var(--card); border-radius: 14px; padding: 13px 16px; margin-bottom: 8px; }
+</style></head><body><h1>Bridge list review</h1><p class="dim">When someone picks the big show, they get the three below it with this reason.</p><main></main>
+<script src="../data/web-discover.js"></script><script>
+const { bridges, shows, themes } = window.POD, e = s => String(s ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), im = u => u ? `<img src="${e(u)}" alt="" loading="lazy">` : '<i></i>';
+document.querySelector('main').innerHTML = bridges.map(b => `<article>${im(b.art)}<div><b>${e(b.t)}</b><p class="dim">${e(b.a)}</p><p>${e(b.why)}</p></div><div class="to">${b.m.map(m => `<div>${im(shows[m].art)}${e(shows[m].t)}</div>`).join('')}</div></article>`).join('')
+  + `<h2>Theme lines</h2><ul>${themes.map(t => `<li><b>${t.emoji} ${e(t.n)}</b><br>${e(t.hook)}</li>`).join('')}</ul>`;
+</script></body></html>

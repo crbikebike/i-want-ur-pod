@@ -1,4 +1,4 @@
-# Handoff — current state, written 2026-08-05
+# Handoff — Phase 5 updated 2026-12-28, the rest written 2026-08-05
 
 The entry point for a fresh session. (This file previously held the July Swift-era kit
 reconciliation, superseded by the rewrite — see git history if that matters.)
@@ -13,29 +13,24 @@ file.
 | 2 — admin workbench | closed |
 | 3 — deep labelling | **closed 2026-08-05, merged to `main` (`811422e`)** — record in `HANDOFF-phase3.md` |
 | 4 — hfab publisher | **deferred by decision** — stub at `specs/phase-4-hfab-publisher.md` |
-| 5 — the web app | **starting.** Spec not yet written. See *Phase 5, exactly where it stopped* below |
+| 5 — the web app | **Job 1 built, waiting for approval.** See *Phase 5, exactly where it stopped* below |
 
 Branch: `feat/catalog-workbench`, in sync with origin, merged into `main`. Both pushed.
 
 ## Phase 5, exactly where it stopped
 
-The user chose to jump Phase 4 and start the webapp. What is already settled:
+Spec approved 2026-12-28: `specs/phase-5-web-app.md`. Branch `feat/web-app`.
+Job 1 (mockups and bridge list) is built and waiting at **Stop 1**. No app code until the
+user approves these:
 
-- **Locked decisions** (PROGRAM.md + memory): Expo, web target first; kit-first — the 18
-  signed-off screens in `design/kit/screens/` are the design source of truth;
-  `patterns-from-swift.md` informs; gate is the timed cold-start checklist under 3 min.
-- **Data dependency**: no R2 publisher exists (Phase 4 deferred), so the app reads a
-  **static release export** committed at build time — same shape a release would have, so
-  R2 later is a URL swap. Building that exporter is Phase 5's first backend task.
-- **Process** (memory: user stories + tight UI cycles): the spec goes in
-  `docs/specs/phase-5-web-app.md` as JTBD stories with human-in-the-loop stops; the
-  first UI slice is the big checkpoint.
+- `design/kit/screens/web-discover.html`: the clickable mockup, phone and desktop.
+- `design/kit/screens/web-bridge-review.html`: 110 popular shows with their matches, plus
+  the theme lines. Data in `catalog/build/bridges.json` and `design/kit/data/web-copy.json`.
+- Whether deck cards show the description (current mockup) or the older pitch line. Add
+  `&pitch=why` to a mockup address to see the pitch.
 
-**The open question, mid-conversation when context cleared:** which slice is the first
-UI checkpoint. Options tabled: First-run + Explore themes (recommended — the discovery
-spine, and the cold-start gate lives there), Home feed, Search, Detail + playback. The
-user was about to clarify something about the question when they stopped to ask for this
-handoff. **Resume by asking what they wanted to clarify.**
+After editing either data file, run `python3 design/kit/build-web-discover.py`. Next is
+Job 2: the exporter, then the Expo app.
 
 ## The catalog, in one paragraph
 

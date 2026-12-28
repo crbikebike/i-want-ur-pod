@@ -5,6 +5,7 @@ catalog/releases/
 *.db
 *.db-journal
 *.db-wal
+*.db-shm
 
 # --- Raw fetched corpus: regenerable, and not ours ------------------------
 # Feed XML, fetched per show. Regenerable via scripts/fetch-atlas-feeds.py.
