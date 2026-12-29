@@ -1,5 +1,6 @@
 // Walks the built site in Chrome the way a visitor would. Run `npm run build` first.
 //   node scripts/check-site.mjs            run the checks
+//   node scripts/check-site.mjs --live     check the public site instead of the local build
 //   node scripts/check-site.mjs --shots D  also save screenshots of every screen to D
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -7,12 +8,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openChrome, sleep } from './chrome.mjs';
 
-const PORT = Number(process.env.PORT ?? 8791), ROOT = `http://127.0.0.1:${PORT}/i-want-ur-pod`;
+const PORT = Number(process.env.PORT ?? 8791), LIVE = process.argv.includes('--live'), ROOT = LIVE ? 'https://crbikebike.github.io/i-want-ur-pod' : `http://127.0.0.1:${PORT}/i-want-ur-pod`;
 const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
 const catalog = JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url)));
-const server = spawn(process.execPath, [new URL('serve.mjs', import.meta.url).pathname, String(PORT)], { stdio: ['ignore', 'pipe', 'ignore'] });
-process.on('exit', () => server.kill());
-await new Promise(r => server.stdout.once('data', r));
+const server = LIVE ? null : spawn(process.execPath, [new URL('serve.mjs', import.meta.url).pathname, String(PORT)], { stdio: ['ignore', 'pipe', 'ignore'] });
+process.on('exit', () => server?.kill());
+if (server) await new Promise(r => server.stdout.once('data', r));
 
 let failed = 0;
 const PHONE = { width: 390, height: 844, mobile: true }, DESK = { width: 1440, height: 900 };

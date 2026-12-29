@@ -13,27 +13,32 @@ file.
 | 2 — admin workbench | closed |
 | 3 — deep labelling | **closed 2026-08-05, merged to `main` (`811422e`)** — record in `HANDOFF-phase3.md` |
 | 4 — hfab publisher | **deferred by decision** — stub at `specs/phase-4-hfab-publisher.md` |
-| 5 — the web app | **Job 2 built, waiting at Stop 2.** See *Phase 5, exactly where it stopped* below |
+| 5 — the web app | **Job 2 live. Job 3 next.** See *Phase 5, exactly where it stopped* below |
 
 Branch: `feat/catalog-workbench`, in sync with origin, merged into `main`. Both pushed.
 
 ## Phase 5, exactly where it stopped
 
 Spec: `specs/phase-5-web-app.md`. Branch `feat/web-app`. Job 1 was approved 2026-12-28.
-Job 2 is built and waiting at **Stop 2**: the user tries `http://hfab:8781/i-want-ur-pod/` on
-their phone. In `app/`:
+Job 2 is built. Test builds: `http://hfab:8781/i-want-ur-pod/`. In `app/`:
 
 - `npm run build` exports the data and builds `dist/`. `npm test` covers the logic.
 - `npm run check:site` walks the built site in Chrome. Run it after every build.
 - `node scripts/speed.mjs <address>` times a slow phone.
 
-- `npm run publish:site` builds, checks and pushes to `gh-pages`. Pages must serve that branch.
+- `npm run publish:site` builds, checks and pushes to `gh-pages`.
 
 Once the site is live, the user wants their portfolio (`crbikebike/portfolio`) to link to the
 site. It already has an i want ur pod image. The GitHub copy is newer than
 `~/claude/portfolio`, which isn't a git repo.
 
-Host: GitHub Pages under `/i-want-ur-pod`. The user turned it on 2026-12-28, before playback.
+**Live since 2026-12-28:** https://crbikebike.github.io/i-want-ur-pod/, served from `gh-pages`,
+before playback exists. `node scripts/check-site.mjs --live` checks the public copy.
+Next: Job 3 (show page and playback), desktop mockups first.
+
+Still open: the portfolio link. hfab's GitHub account (`aperture-ops-bot`) can't push to
+`crbikebike/portfolio`. The edit is one "see it live" link on the i want ur pod card in
+`index.html`, placed before its GitHub link.
 
 ## The catalog, in one paragraph
 
