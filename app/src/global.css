@@ -1,0 +1,19 @@
+/* Values from design/kit/screens/web-discover.html. */
+:root {
+  color-scheme: dark;
+  --bg: #0E0B12; --glow-1: rgba(255,106,77,.13); --glow-2: rgba(52,224,196,.08); --surface: #1C1722; --hairline: rgba(255,255,255,.12);
+  --text: #F8F3EF; --text-dim: #ABA1B4; --text-faint: #988DA1; --accent-text: #FF6A4D; --chip: rgba(255,255,255,.08); --danger: #FF6B61; --bar: rgba(20,16,26,.985);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #F2F1F6; --glow-1: rgba(245,80,47,.12); --glow-2: rgba(6,169,139,.10); --surface: #FFFFFF; --hairline: rgba(40,26,36,.14);
+    --text: #1A1420; --text-dim: #5F5567; --text-faint: #6B6173; --accent-text: #CA340F; --chip: rgba(40,26,36,.07); --danger: #C4271C; --bar: rgba(255,255,255,.985);
+  }
+}
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100dvh; color: var(--text); background: radial-gradient(60% 420px at 92% 0, var(--glow-1), transparent), radial-gradient(50% 360px at 0 5%, var(--glow-2), transparent), var(--bg); }
+#root { display: flex; flex-direction: column; min-height: 100dvh; }
+:focus-visible { outline: 3px solid #34E0C4 !important; outline-offset: 3px; }
+input:focus-visible { outline: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

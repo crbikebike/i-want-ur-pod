@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "i want ur pod",
+    "slug": "i-want-ur-pod",
+    "version": "0.1.0",
+    "scheme": "iwanturpod",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "web"
+    ],
+    "web": {
+      "output": "static",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "baseUrl": "/i-want-ur-pod"
+    }
+  }
+}
