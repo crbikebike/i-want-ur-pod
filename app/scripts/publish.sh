@@ -19,6 +19,6 @@ git --work-tree="$PWD/dist" -C "$PWD/dist" add -A -f .
 tree=$(git write-tree)
 commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Publish $(git rev-parse --short HEAD)")
 unset GIT_INDEX_FILE
-echo "Publishing $(git ls-tree -r --name-only "$tree" | wc -l) files"
+echo "Publishing $(git ls-tree -r --full-tree --name-only "$tree" | wc -l) files"
 git push -q origin "$commit:refs/heads/gh-pages"
 echo "Pushed $(git rev-parse --short "$commit") to gh-pages"
