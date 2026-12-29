@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { catalog, store, useAnswers } from '../state';
-import { Btn, Cover, H, Round, T } from './kit';
+import { Btn, Cover, H, OutBtn, Round, T } from './kit';
 import { C, useWide, web } from './theme';
 
 export function Sheet({ open, onClose, label, children }: { open: boolean; onClose: () => void; label: string; children: ReactNode }) {
@@ -45,6 +45,8 @@ export function ShowSheet({ slug, onClose, onSave }: { slug: string | null; onCl
         {show.arcs.map(a => <View key={a.name} style={s.arc}><T style={{ flex: 1 }}>{a.name}</T><T color={C.dim}>{a.episodes === 1 ? '1 part' : `${a.episodes} parts`}</T></View>)}
       </View>}
       <Btn label={on ? 'Remove from saved' : 'Save this show'} quiet={on} style={{ marginTop: 22 }} onPress={() => { onClose(); if (onSave && !on) onSave(); else store.toggle('saved', slug); }} />
+      {/* Until this site plays episodes itself, every show leads somewhere it can be heard. */}
+      <OutBtn label="Listen on Apple Podcasts" quiet={!on} url={show.listen} style={{ marginTop: 10 }} />
     </Sheet>
   );
 }

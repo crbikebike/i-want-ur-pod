@@ -8,8 +8,9 @@
     "start": "expo start --web",
     "test": "node --test 'src/lib/*.test.ts'",
     "check": "tsc --noEmit",
-    "build": "npm run data && expo export --platform web --clear && cp dist/+not-found.html dist/404.html && touch dist/.nojekyll",
+    "build": "npm run data && expo export --platform web --clear && cp dist/+not-found.html dist/404.html && touch dist/.nojekyll && rm -f dist/_sitemap.html",
     "check:site": "node scripts/check-site.mjs",
+    "publish:site": "bash scripts/publish.sh",
     "serve": "node scripts/serve.mjs"
   },
   "dependencies": {

@@ -21,9 +21,9 @@ def db():
     conn.close()
 
 
-def show(db, id_, slug, verdict="keep", deleted=None, theme=1, art="https://x/600x600bb.jpg", desc="A story.", why=None):
-    db.execute("INSERT INTO shows (id, slug, title, author, feed_url, artwork_url, description, why, depth, include_verdict, deleted_at) "
-               "VALUES (?,?,?,'A',?,?,?,?,3,?,?)", (id_, slug, slug.title(), f"https://feed/{slug}", art, desc, why, verdict, deleted))
+def show(db, id_, slug, verdict="keep", deleted=None, theme=1, art="https://x/600x600bb.jpg", desc="A story.", why=None, home="https://apple/x"):
+    db.execute("INSERT INTO shows (id, slug, title, author, feed_url, artwork_url, description, why, depth, include_verdict, deleted_at, home_url) "
+               "VALUES (?,?,?,'A',?,?,?,?,3,?,?,?)", (id_, slug, slug.title(), f"https://feed/{slug}", art, desc, why, verdict, deleted, home))
     if theme:
         db.execute("INSERT INTO show_themes VALUES (?,?)", (id_, theme))
 
@@ -117,3 +117,15 @@ def test_writing_twice_gives_identical_bytes(db, tmp_path):
         export_site.write(export_site.build(db, [bridge("a")], COPY), tmp_path / n)
     assert (tmp_path / "1").read_bytes() == (tmp_path / "2").read_bytes()
     assert json.loads((tmp_path / "1").read_text())["known"]["big"]["matches"] == ["a"]
+
+
+def test_every_show_carries_a_place_to_listen(db):
+    show(db, 1, "a", home="https://apple/a?uo=4"); show(db, 2, "b", home=None)
+    shows = export_site.build(db, [], {**COPY, "listen": {"b": "https://apple/b"}})["shows"]
+    assert (shows["a"]["listen"], shows["b"]["listen"]) == ("https://apple/a", "https://apple/b")
+
+
+def test_a_show_with_nowhere_to_listen_stops_the_export(db):
+    show(db, 1, "a", home=None)
+    with pytest.raises(export_site.ExportError, match="listen.*'a'"):
+        export_site.build(db, [], COPY)

@@ -27,11 +27,13 @@ their phone. In `app/`:
 - `npm run check:site` walks the built site in Chrome. Run it after every build.
 - `node scripts/speed.mjs <address>` times a slow phone.
 
-After Job 5 publishes, the user wants their portfolio (`crbikebike/portfolio`) to link to the
+- `npm run publish:site` builds, checks and pushes to `gh-pages`. Pages must serve that branch.
+
+Once the site is live, the user wants their portfolio (`crbikebike/portfolio`) to link to the
 site. It already has an i want ur pod image. The GitHub copy is newer than
 `~/claude/portfolio`, which isn't a git repo.
 
-Host: GitHub Pages under `/i-want-ur-pod`, turned on only after Stop 5.
+Host: GitHub Pages under `/i-want-ur-pod`. The user turned it on 2026-12-28, before playback.
 
 ## The catalog, in one paragraph
 

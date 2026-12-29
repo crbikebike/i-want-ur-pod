@@ -43,6 +43,10 @@ export const Btn = ({ label, quiet, href, style, ...p }: Press & { label: string
   const s = [k.btn, quiet ? { backgroundColor: C.chip } : GO, style], text = <T w="800" color={quiet ? C.text : C.onAccent} style={{ textAlign: 'center' }}>{label}</T>;
   return href ? <Go href={href} style={s}>{text}</Go> : <Tap {...p} style={s}>{text}</Tap>;
 };
+/** Opens another site in a new tab. */
+export const OutBtn = ({ label, quiet, url, style }: { label: string; quiet?: boolean; url: string; style?: StyleProp<ViewStyle> }) => (
+  <Tap role="link" {...{ href: url, hrefAttrs: { target: '_blank', rel: 'noopener' } }} style={[k.btn, quiet ? { backgroundColor: C.chip } : GO, style]}><T w="800" color={quiet ? C.text : C.onAccent} style={{ textAlign: 'center' }}>{label}</T></Tap>
+);
 export const TextBtn = ({ label, href, style, ...p }: Press & { label: string; href?: Href }) => {
   const s = [k.textBtn, style], text = <T w="800" color={C.accentText}>{label}</T>;
   return href ? <Go href={href} style={s}>{text}</Go> : <Tap {...p} style={s}>{text}</Tap>;

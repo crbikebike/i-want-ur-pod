@@ -144,8 +144,10 @@ Decided 2026-12-28: GitHub Pages, no custom domain. The address will be
 `/i-want-ur-pod` path.
 
 hfab builds the site, because the catalog file is never committed. One command builds it,
-runs the checks and pushes the folder to a `gh-pages` branch. Pages stays off until Stop 5.
-Until then test builds run on hfab, private to Tailscale.
+runs the checks and pushes the folder to a `gh-pages` branch. The user turned Pages on
+2026-12-28, ahead of Jobs 3 and 4, so the first public version finds and saves shows but
+doesn't play them. Every show links to Apple Podcasts until Job 3. Publish with
+`npm run publish:site` in `app/`. Test builds still run on hfab, private to Tailscale.
 
 GitHub Pages can't be used as free hosting for an online business. Paid features would mean
 moving the folder to another host.

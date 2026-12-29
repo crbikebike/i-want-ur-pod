@@ -83,7 +83,10 @@ const visits = [
     await b.drag(x, y, 130); check('a 130-point drag right saves', await dealt(b, one) && same((await v.state()).saved.map(title), [one]), await v.state());
     const two = await top(b); await b.drag(x, y, -130); check('a 130-point drag left skips', await dealt(b, two) && (await v.state()).saved.length === 1, { two, now: await top(b), ...await v.state() });
     await b.drag(x, y, 3); check('a tap opens details', await b.until(`!!document.querySelector('[role=dialog],[aria-modal]')`));
-    const three = await top(b); await sleep(500); await b.tap('Save this show'); check('saving from details deals the next card', await dealt(b, three) && (await v.state()).saved.length === 2, await v.state());
+    const three = await top(b); await sleep(500);
+    const out = await b.js(`(()=>{const a=[...document.querySelectorAll('a')].find(e=>e.textContent==='Listen on Apple Podcasts');return a&&[a.href,a.target,a.rel]})()`);
+    check('details link out to Apple Podcasts', out && /^https:\/\/podcasts\.apple\.com\/.*id\d+$/.test(out[0]) && out[1] === '_blank' && out[2] === 'noopener', out);
+    await b.tap('Save this show'); check('saving from details deals the next card', await dealt(b, three) && (await v.state()).saved.length === 2, await v.state());
     const four = await top(b); await b.tap('Skip'); await dealt(b, four); check('the buttons work too', (await b.js(`document.body.innerText.match(/(\\d+) of \\d+/)[1]`)) === '5');
     await b.go(`${ROOT}/theme/financial-fraud`); check('saved shows stay out of the deck', await top(b) === two, await top(b));
   }),

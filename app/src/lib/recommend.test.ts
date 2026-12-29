@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import type { Catalog } from './catalog.ts';
 import { shelves, stack } from './recommend.ts';
 
-const show = (title: string, similar: [string, string][] = []) => ({ title, author: 'A', art: 'x', blurb: '', feed: 'f', episodes: 1, arcs: [], similar: similar.map(([slug, reason]) => ({ slug, reason })) });
+const show = (title: string, similar: [string, string][] = []) => ({ title, author: 'A', art: 'x', blurb: '', feed: 'f', listen: 'l', episodes: 1, arcs: [], similar: similar.map(([slug, reason]) => ({ slug, reason })) });
 const catalog: Catalog = {
   shows: { a: show('A', [['b', 'Also about B things'], ['c', 'Also about C things']]), b: show('B'), c: show('C'), d: show('D'), e: show('E') },
   themes: [{ slug: 'fraud', name: 'Fraud', emoji: 'x', g: 0, hook: 'Lies.', deck: ['b', 'd', 'a'] }],

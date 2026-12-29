@@ -25,6 +25,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DB = ROOT / "catalog/catalog.db"
 BRIDGES = ROOT / "catalog/build/bridges.json"
 COPY = ROOT / "design/kit/data/web-copy.json"
+# Apple Podcasts pages for shows whose home_url is empty. Each was matched by feed address.
+LISTEN = ROOT / "catalog/build/listen-links.json"
 OUT = ROOT / "app/data/catalog.json"
 NEXT_THING = ROOT / "catalog/build/queries/next-thing.sql"
 
@@ -56,9 +58,9 @@ def _reason(why: str) -> str:
 
 def build(db: sqlite3.Connection, bridges: list[dict], copy: dict) -> dict:
     similar_sql = _similar_sql()
-    shows, rank = {}, {}
-    for id_, slug, title, author, art, desc, why, feed, depth in db.execute(
-        f"""SELECT id, slug, title, author, artwork_url, description, why, feed_url, depth
+    shows, rank, links = {}, {}, copy.get("listen", {})
+    for id_, slug, title, author, art, desc, why, feed, depth, home in db.execute(
+        f"""SELECT id, slug, title, author, artwork_url, description, why, feed_url, depth, home_url
             FROM shows s WHERE {PUBLIC} ORDER BY slug""").fetchall():
         live = "e.available = 1 AND e.deleted_at IS NULL"
         arcs = db.execute(
@@ -67,6 +69,7 @@ def build(db: sqlite3.Connection, bridges: list[dict], copy: dict) -> dict:
                 GROUP BY a.id ORDER BY n DESC, a.name, a.id LIMIT {ARCS}""", (id_,)).fetchall()
         shows[slug] = {
             "title": title, "author": author, "art": art or None, "blurb": desc or why or "", "feed": feed,
+            "listen": (home or links.get(slug) or "").split("?")[0],
             "episodes": db.execute(f"SELECT count(*) FROM episodes e WHERE show_id = ? AND {live}", (id_,)).fetchone()[0],
             "arcs": [{"name": n, "episodes": c} for n, c in arcs],
             "similar": [{"slug": r[0], "reason": _reason(r[4])} for r in db.execute(similar_sql, {"slug": slug})],
@@ -90,6 +93,9 @@ def build(db: sqlite3.Connection, bridges: list[dict], copy: dict) -> dict:
 
     known = {b["slug"]: {"title": b["title"], "author": b["author"], "art": b["artwork_url"], "feed": b["feed_url"],
                          "matches": b["matches"], "why": b["why"]} for b in bridges}
+    mute = [s for s, x in shows.items() if not x["listen"]]
+    if mute:
+        raise ExportError(f"nowhere to listen, add to listen-links.json: {mute}")
     bad = [f"bridge {s!r} is already in the catalog" for s in known if s in shows]
     bad += [f"bridge {s!r} -> {m!r}" for s, b in known.items() for m in b["matches"] if m not in shows]
     bad += [f"starter {s!r}" for s in copy["starters"] if s not in shows]
@@ -107,7 +113,8 @@ def write(data: dict, out: Path) -> None:
 def load() -> dict:
     db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     try:
-        return build(db, json.loads(BRIDGES.read_text()), json.loads(COPY.read_text()))
+        copy = {**json.loads(COPY.read_text()), "listen": json.loads(LISTEN.read_text())}
+        return build(db, json.loads(BRIDGES.read_text()), copy)
     finally:
         db.close()
 
