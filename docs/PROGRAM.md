@@ -25,7 +25,7 @@ This program starts over on the data. It builds one permanent, queryable catalog
 | Sequence | Catalog + graph first. Admin tool second. App last. |
 | Repo | Same repo, new branch off `main`. Clean tree, old work tagged. |
 | Backend | None. Versioned static artifacts. |
-| Ship format | One SQLite `.db` file per release. |
+| Ship format | One SQLite `.db` file per release. **The website is the exception (2026-12-28):** it reads small JSON files exported from the `.db`, because the file is 97 MB. |
 | Source of truth | The SQLite database itself, with an append-only `edits` table for audit and undo. |
 | Schema shape | Normal typed tables + one generic `edges` table for traversal. |
 | Node types | Show, Episode, Arc, Theme, Subject, Person, Network, Entity. Schema holds all; populate in waves. |
@@ -155,6 +155,8 @@ Batched relabel with escalation. LLM arc detection with confidence. Subject extr
 **Gate:** every show reaches depth 3. Corrections from review are feeding back into run prompts. ✅ **Closed 2026-08-05** — 275/275 at depth ≥ 3 (167 at 4); `agreement` filled on all 5,195 doubtful labels by 3-vote escalation; the label queue writes human verdicts to `docs/briefs/corrections.md`, which every labelling brief cites. See `docs/HANDOFF-phase3.md`.
 
 ### Phase 4 — hfab publisher
+**Deferred 2026-08-05 — Phase 5 starts first, by decision.** Stub with scope, existing pieces, and the one dependency Phase 5 takes on (a static release export standing in for R2): `docs/specs/phase-4-hfab-publisher.md`.
+
 Always-on agent: comb feeds, label new episodes, publish incremental releases to R2. Auto-publishes labels. Alerts on anomalies (new theme appearing, show going silent, confidence dropping). Holds arcs and vocabulary changes for approval.
 
 **What the comber must do on every pass**, accumulated as each phase discovers it:
@@ -174,7 +176,7 @@ Always-on agent: comb feeds, label new episodes, publish incremental releases to
 **Gate:** a new episode appears in a release without you touching anything, and a deliberately broken feed raises an alert instead of shipping garbage.
 
 ### Phase 5 — React app
-Expo, web target first. Theme-card swipe flow, show and episode views, playback. Informed by `patterns-from-swift.md` and by what phase 2 taught about navigating the catalog.
+Expo, web target first. The first-run wizard leads, ends in recommendations, and opens into the theme deck. Then show pages, playback and search. Spec: `docs/specs/phase-5-web-app.md`. Informed by `patterns-from-swift.md` and by what phase 2 taught about navigating the catalog.
 
 **Gate:** the timed cold-start checklist passes under 3 minutes, repeatedly.
 

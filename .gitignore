@@ -5,6 +5,7 @@ catalog/releases/
 *.db
 *.db-journal
 *.db-wal
+*.db-shm
 
 # --- Raw fetched corpus: regenerable, and not ours ------------------------
 # Feed XML, fetched per show. Regenerable via scripts/fetch-atlas-feeds.py.
@@ -41,3 +42,9 @@ detector/fixtures/*
 node_modules/
 dist/
 .vite/
+
+# --- Web app build products -----------------------------------------------
+# Exported from the catalog by catalog/build/export_site.py.
+app/data/
+app/.expo/
+app/expo-env.d.ts
