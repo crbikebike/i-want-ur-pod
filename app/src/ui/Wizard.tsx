@@ -10,7 +10,8 @@ import { C, useWide, web } from './theme';
 /** The question on each step, larger on desktop. */
 export const Ask = ({ children }: { children: ReactNode }) => { const wide = useWide(); return <H size={wide ? 43 : 32} style={{ maxWidth: wide ? 560 : 420 }}>{children}</H>; };
 
-type Props = { step: 1 | 2 | 3; skipTo: Href; onSkip?: () => void; next?: { label: string; href: Href; onPress?: () => void }; back?: boolean; children: ReactNode };
+/** No step means the first screen: no progress, no skip. */
+type Props = { step?: 1 | 2 | 3; skipTo?: Href; onSkip?: () => void; next?: { label: string; href: Href; onPress?: () => void }; back?: boolean; children: ReactNode };
 
 export function Wizard({ step, skipTo, onSkip, next, back, children }: Props) {
   const wide = useWide(), a = useAnswers();
@@ -22,12 +23,12 @@ export function Wizard({ step, skipTo, onSkip, next, back, children }: Props) {
         <View style={[s.top, wide && { height: 96 }]}>
           {back && <Round icon="back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />}
           <Brand />
-          <View role="img" aria-label={`Step ${step} of 4`} style={{ flex: 1, flexDirection: 'row', gap: 6 }}>
+          {step && <View role="img" aria-label={`Step ${step} of 4`} style={{ flex: 1, flexDirection: 'row', gap: 6 }}>
             {[1, 2, 3, 4].map(i => <View key={i} style={s.seg}><View style={{ height: 5, borderRadius: 3, backgroundColor: C.accent, width: i < step ? '100%' : i === step ? '55%' : 0 }} /></View>)}
-          </View>
-          <TextBtn label="Skip" style={{ alignSelf: 'center' }} onPress={() => { onSkip?.(); router.push(skipTo); }} />
+          </View>}
+          {skipTo && <TextBtn label="Skip" style={{ alignSelf: 'center' }} onPress={() => { onSkip?.(); router.push(skipTo); }} />}
         </View>
-        <View style={{ paddingTop: wide ? 20 : 8, paddingBottom: next ? 150 : 50 }}>{children}</View>
+        <View style={{ paddingTop: wide ? 20 : 8, paddingBottom: next ? 150 : step ? 50 : 24 }}>{children}</View>
       </View>
       {wide && <Wall slugs={stack(catalog, a, 18)} />}
       {next && (

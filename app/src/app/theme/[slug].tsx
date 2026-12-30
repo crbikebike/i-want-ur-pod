@@ -43,7 +43,7 @@ function Deck({ t }: { t: Theme }) {
   return (
     <View role="main" style={s.full}>
       <View style={[s.bar, wide && { paddingHorizontal: 32, paddingTop: 20 }]}>
-        <Round icon="back" label="Back to themes" href="/explore" />
+        <Round icon="back" label="Back to topics" href="/explore" />
         {wide ? <View /> : <H size={17} style={{ flex: 1, textAlign: 'center' }}>{t.name}</H>}
         <T size={15} w="800" color={C.dim} style={{ minWidth: 44, textAlign: 'right' }}>{top ? `${judged + 1} of ${judged + left.length}` : ''}</T>
       </View>
@@ -66,7 +66,7 @@ function Deck({ t }: { t: Theme }) {
             <H level={2} size={26} style={{ textAlign: 'center' }}>That’s all of them</H>
             <T color={C.dim} style={{ textAlign: 'center' }}>{mine.length ? `You saved ${mine.length} ${mine.length === 1 ? 'show' : 'shows'} from this theme.` : 'Nothing new to save here. Try another theme.'}</T>
             <Btn label={`Next: ${next.name}`} href={`/theme/${next.slug}`} />
-            <TextBtn label="Back to themes" href="/explore" style={{ alignSelf: 'center' }} />
+            <TextBtn label="Back to topics" href="/explore" style={{ alignSelf: 'center' }} />
           </View>}
         </View>
         {wide && <View style={s.side}><View style={{ maxWidth: 320 }}>

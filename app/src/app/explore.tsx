@@ -4,18 +4,19 @@ import { router } from 'expo-router';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import type { Theme } from '../lib/catalog';
-import { catalog } from '../state';
+import { catalog, useAnswers } from '../state';
 import { Brand, Cover, Go, H, Icon, Round, T, Tap, useKeys } from '../ui/kit';
 import { Sheet } from '../ui/Sheet';
 import { C, THEME_WASH, useWide, web } from '../ui/theme';
 import { page } from '../lib/meta';
 
-export const generateMetadata = () => page('explore', 'Explore by theme | i want ur pod', 'Con artists, cold cases, cults and cover-ups: story podcasts sorted into 30 kinds of story.');
+export const generateMetadata = () => page('explore', 'Explore by topic | i want ur pod', 'Con artists, cold cases, cults and cover-ups: story podcasts sorted into 30 kinds of story.');
 
 const themes = catalog.themes;
 let last = 0; // coming back from a deck lands on the theme it was opened from
 
 export default function Explore() {
+  const home = useAnswers().done ? '/for-you' : '/'; // the first screen, until the quiz is done
   const wide = useWide(), feed = useRef<ScrollViewInstance>(null), row = useRef<ComponentRef<typeof View>>(null), height = useRef(0);
   const [at, setAt] = useState(last), [jump, setJump] = useState(false), [moved, setMoved] = useState(false);
   const to = (i: number, animated = true) => feed.current?.scrollTo({ y: Math.max(0, Math.min(themes.length - 1, i)) * height.current, animated });
@@ -23,7 +24,7 @@ export default function Explore() {
   useEffect(() => { last = at; (row.current as unknown as HTMLElement | null)?.scrollIntoView?.({ block: 'nearest' }); }, [at]);
   useKeys((key, e) => {
     if (key === 'ArrowDown' || key === 'ArrowUp') { e.preventDefault(); to(at + (key === 'ArrowDown' ? 1 : -1)); }
-    else if (key === 'Escape') router.push('/for-you');
+    else if (key === 'Escape') router.push(home);
   }, !jump);
 
   const rows = (pick: (i: number) => void) => themes.map((t, i) => (
@@ -33,8 +34,8 @@ export default function Explore() {
   ));
   return (
     <View role="main" style={s.full}>
-      {wide && <View role="navigation" aria-label="Themes" style={s.side}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 12 }}><Round icon="back" label="Back to your shows" href="/for-you" /><Brand>Explore by theme</Brand></View>
+      {wide && <View role="navigation" aria-label="Topics" style={s.side}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingBottom: 12 }}><Round icon="back" label="Back" href={home} /><Brand>Explore by topic</Brand></View>
         <ScrollView>{rows(i => to(i, false))}</ScrollView>
       </View>}
       <View style={{ flex: 1, minWidth: 0 }}>
@@ -44,13 +45,13 @@ export default function Explore() {
           {themes.map(t => <Slide key={t.slug} t={t} wide={wide} />)}
         </ScrollView>
         {!wide && <View style={s.over}>
-          <Go href="/for-you" aria-label="Back to your shows" style={s.pill}><Icon name="back" color="#fff" /></Go>
-          <Tap onPress={() => setJump(true)} aria-label={`Theme ${at + 1} of ${themes.length}. Jump to a theme`} style={s.pill}><T w="800" color="#fff">{at + 1} of {themes.length}</T><Icon name="down" size={16} color="#fff" weight={2.600} /></Tap>
+          <Go href={home} aria-label="Back" style={s.pill}><Icon name="back" color="#fff" /></Go>
+          <Tap onPress={() => setJump(true)} aria-label={`Topic ${at + 1} of ${themes.length}. Jump to a topic`} style={s.pill}><T w="800" color="#fff">{at + 1} of {themes.length}</T><Icon name="down" size={16} color="#fff" weight={2.600} /></Tap>
         </View>}
         {!moved && at === 0 && <View aria-hidden style={[s.cue, wide ? { right: 40, bottom: 64 } : web({ top: '30%', left: 0, right: 0 })]}><Icon name="up" color="#fff" /><T size={15} w="800" color="#fff">{wide ? 'Scroll or press the arrow keys' : 'Swipe up'}</T></View>}
       </View>
-      <Sheet open={jump} onClose={() => setJump(false)} label="Jump to a theme">
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}><H level={2} size={21}>Jump to a theme</H><Round icon="x" label="Close" onPress={() => setJump(false)} /></View>
+      <Sheet open={jump} onClose={() => setJump(false)} label="Jump to a topic">
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}><H level={2} size={21}>Jump to a topic</H><Round icon="x" label="Close" onPress={() => setJump(false)} /></View>
         {rows(i => { setJump(false); to(i, false); })}
       </Sheet>
     </View>

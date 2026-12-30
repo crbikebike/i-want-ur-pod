@@ -19,11 +19,11 @@ export default function Saved() {
         <View style={web({ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${wide ? 180 : 150}px, 1fr))`, gap: 16, rowGap: 24, marginTop: 24 })}>{saved.map(s => <Pod key={s} slug={s} onOpen={setOpen} />)}</View>
       ) : (
         <View style={{ alignItems: 'flex-start', gap: 22, marginTop: 12 }}>
-          <T size={17} color={C.dim}>Nothing saved yet. Explore a theme and swipe right on anything that grabs you.</T>
-          <Btn label="Explore by theme" href="/explore" />
+          <T size={17} color={C.dim}>Nothing saved yet. Explore a topic and swipe right on anything that grabs you.</T>
+          <Btn label="Explore by topic" href="/explore" />
         </View>
       )}
-      <TextBtn label="Answer the questions again" style={{ marginTop: 40 }} onPress={() => { store.restart(); router.push('/'); }} />
+      <TextBtn label="Answer the questions again" style={{ marginTop: 40 }} onPress={() => { store.restart(); router.push('/quiz'); }} />
       <ShowSheet slug={open} onClose={() => setOpen(null)} />
     </Page>
   );

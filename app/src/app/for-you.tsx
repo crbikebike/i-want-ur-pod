@@ -31,7 +31,7 @@ export default function ForYou() {
           <H level={2} size={wide ? 34 : 26} color="#fff">Keep digging</H>
           <T color="#fff">All {Object.keys(catalog.shows).length} shows, sorted into {catalog.themes.length} kinds of story.</T>
         </View>
-        <Go href="/explore" style={s.white}><T size={16.300} w="800" color="#201018" style={{ textAlign: 'center' }}>Explore by theme</T></Go>
+        <Go href="/explore" style={s.white}><T size={16.300} w="800" color="#201018" style={{ textAlign: 'center' }}>Explore by topic</T></Go>
       </View>
       <ShowSheet slug={open} onClose={() => setOpen(null)} />
     </Page>
