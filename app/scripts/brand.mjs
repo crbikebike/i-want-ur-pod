@@ -7,15 +7,13 @@ import { join } from 'node:path';
 import { openChrome } from './chrome.mjs';
 
 const kit = new URL('../../design/kit/brand/', import.meta.url), out = new URL('../public/', import.meta.url).pathname;
-const { shows } = JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url)));
 const tmp = mkdtempSync(join(tmpdir(), 'iwup-brand-')), svg = readFileSync(new URL('icon.svg', kit), 'utf8');
 copyFileSync(new URL('icon.svg', kit), join(out, 'favicon.svg'));
 
 const b = await openChrome({ width: 1200, height: 630 });
 await b.go(new URL('share-image.html', kit).href);
-const art = Object.fromEntries((await b.js(`[...document.querySelectorAll('[data-show]')].map(e=>e.dataset.show)`)).map(s => [s, shows[s].art.replace('3000x3000', '600x600')]));
-const loaded = await b.js(`Promise.all([document.fonts.load('700 96px "IBM Plex Mono"').then(f=>f.length>0),...[...document.querySelectorAll('[data-show]')].map(e=>new Promise(r=>{e.onload=()=>r(true);e.onerror=()=>r(false);e.src=${JSON.stringify(art)}[e.dataset.show]}))])`);
-if (loaded.includes(false)) throw new Error('A font or cover did not load');
+const fonts = await b.js(`Promise.all(['700 96px "IBM Plex Mono"','900 78px Roboto'].map(f=>document.fonts.load(f).then(l=>l.length>0)))`);
+if (fonts.includes(false)) throw new Error('A font did not load');
 await b.shot(join(tmp, 'share.png'));
 // Each size is drawn from the vector. Apple rounds the corners itself, so that one is square.
 for (const [name, size, art] of [['16', 16, svg], ['32', 32, svg], ['48', 48, svg], ['apple', 180, svg.replace('rx="14"', '')]]) {

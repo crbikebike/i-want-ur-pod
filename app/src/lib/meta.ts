@@ -3,7 +3,7 @@ import type { Metadata } from 'expo-router/server';
 
 export const SITE = 'https://crbikebike.github.io/i-want-ur-pod';
 const ABOUT = 'Name a few shows you like and get story-driven, investigative podcasts picked for you, with a reason for each. Free, and no account needed.';
-const image = { url: `${SITE}/share.jpg`, width: 1200, height: 630, type: 'image/jpeg', alt: 'i want ur pod: podcasts that tell a story. Three podcast covers fanned like cards, the top one saved.' };
+const image = { url: `${SITE}/share.jpg`, width: 1200, height: 630, type: 'image/jpeg', alt: 'i want ur pod: podcasts that tell a story. Three illustrated covers fanned like cards, the top one saved.' };
 
 export function page(path: string, title: string, description = ABOUT): Metadata {
   const url = `${SITE}/${path}`;
