@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Icon, T, Tap, type IconName } from '../ui/kit';
 import { C, web } from '../ui/theme';
@@ -14,7 +15,9 @@ const APPS: { name: string; does: string; icon: IconName; from: string; to: stri
   { name: 'Overcast', does: 'Import your shows', icon: 'overcast', from: '#F58A1F', to: '#C2500A', go: () => router.push('/import/overcast') },
 ];
 
+// No longer part of the quiz, which opens on favorites. Old links to it forward there.
 export default function Quiz() {
+  useEffect(() => { router.replace('/favorites'); }, []);
   return (
     <Wizard step={1} back skipTo="/favorites">
       <Ask>Do you already listen to podcasts?</Ask>
