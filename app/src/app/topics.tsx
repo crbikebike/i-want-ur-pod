@@ -10,7 +10,7 @@ export const generateMetadata = () => page('topics', 'What pulls you in? | i wan
 export default function Topics() {
   const wide = useWide(), { topics } = useAnswers();
   return (
-    <Wizard step={2} back skipTo="/for-you" onSkip={store.finish} next={{ label: 'Show my shows', href: '/for-you', onPress: store.finish }}>
+    <Wizard back skipTo="/for-you" onSkip={store.finish} next={{ label: 'Show my shows', href: '/for-you', onPress: store.finish }}>
       <Ask>What pulls you in?</Ask>
       <T size={17} color={C.dim} style={{ marginTop: 12 }}>Pick a few. Watch your stack change.</T>
       <View style={[s.grid, web({ gridTemplateColumns: `repeat(${wide ? 3 : 2}, minmax(0, 1fr))` })]}>

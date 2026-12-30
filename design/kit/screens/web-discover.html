@@ -287,11 +287,10 @@ const ORDER = ['shows', 'topics']; let hist = [], step = 'start', src = 'Pocket 
 const go = (s, push = true) => { if (push && step !== s) hist.push(step); step = s; render(); scrollTo(0, 0); };
 const answered = () => st.picks.length || st.topics.length;
 function wizard(body, next) {
-  const at = ORDER.indexOf(step === 'import' || step === 'app' ? 'shows' : step);
+  const at = ORDER.indexOf(step === 'import' ? 'shows' : step);
   app.innerHTML = `<main class="wiz"><div class="wiz-top">
     ${hist.length ? `<button class="round" data-back aria-label="Back">${svg(I.back)}</button>` : ''}<span class="brand">i want ur pod</span>
-    <div class="segs" role="img" aria-label="Step ${at + 1} of 2">${ORDER.map((_, i) => `<i class="${i < at ? 'done' : i === at ? 'now' : ''}"></i>`).join('')}</div>
-    <button class="link" data-skip>Skip</button></div>
+    <button class="link" data-skip style="margin-left:auto">Skip</button></div>
     <div class="wiz-main">${body}</div><div class="wall" aria-hidden="true"></div>
     ${next ? `<div class="foot"><div class="strip" aria-hidden="true"></div><span class="say"></span><button class="btn" data-next>${next}</button></div>` : ''}</main>`;
   $('[data-back]')?.addEventListener('click', () => go(hist.pop(), false));
@@ -309,23 +308,15 @@ function drawStack() {
     e.style.left = c * 33.5 + '%'; e.style.top = (r * .335 * w + [-.10, .06, -.17][c] * w) + 'px'; });
   Object.values(old).forEach(e => { e.style.opacity = 0; setTimeout(() => e.remove(), 500); });
 }
-const APPS = [['Apple Podcasts', '#B14CF0,#7C3AED', 'M12 4a7 7 0 0 0-4 12.700M16 16.700A7 7 0 0 0 12 4M12 12v8M12 10.500v.100', 0], ['Spotify', '#1FA352,#0B6B34', 'M6 9c4-1.200 8.500-.800 12 1.200M7 12.500c3.300-.900 6.700-.500 9.500 1M8 15.800c2.500-.600 5-.300 7 .800', 0],
-  ['Pocket Casts', '#FF5A5A,#C8102E', 'M12 7v5l3.500 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z', 1], ['Overcast', '#F58A1F,#C2500A', 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 13l3-6', 1]];
 const HOW = { 'Pocket Casts': ['In Pocket Casts, open <b>Profile</b>, then <b>Settings</b>.', 'Choose <b>Import &amp; Export OPML</b>, then <b>Save file</b>.', 'Come back here and choose that file.'],
   'Overcast': ['Sign in at <b>overcast.fm/account</b> in your browser.', 'Choose <b>Export OPML</b> and save the file.', 'Come back here and choose that file.'] };
 const views = {
   start() {
     app.innerHTML = `<main class="wiz two"><div class="wiz-top"><span class="brand">i want ur pod</span></div>
       <div class="wiz-main"><h1>Podcasts that tell a story</h1><p class="sub">How do you want to find yours?</p><div class="ways">
-        <button class="way quiz" data-go="shows" aria-label="Take the quiz. Answer 2 questions to find shows you’ll love"><span class="art" aria-hidden="true"><span class="qs">${(matchMedia('(min-width:960px)').matches ? stack(23).slice(18) : stack(5)).map(i => cover(i)).join('')}</span></span><b>Take the quiz</b><span>Answer 2 questions to find shows you’ll love</span></button>
+        <button class="way quiz" data-go="topics" aria-label="Take the quiz. Answer 1 question to find shows you’ll love"><span class="art" aria-hidden="true"><span class="qs">${(matchMedia('(min-width:960px)').matches ? stack(23).slice(18) : stack(5)).map(i => cover(i)).join('')}</span></span><b>Take the quiz</b><span>Answer 1 question to find shows you’ll love</span></button>
         <button class="way topics-way" data-go="feed" aria-label="Explore by topic: browse ${themes.length} kinds of story"><span class="art" aria-hidden="true"><span class="em-wall">${[...themes.keys(), ...themes.keys()].map(i => `<i class="g${themes[i].g}">${themes[i].emoji}</i>`).join('')}</span></span><b>Explore by topic</b><span>Browse ${themes.length} kinds of story</span></button></div></div>
       <div class="wall" aria-hidden="true"></div></main>`; wire(); drawStack();
-  },
-  app() { // retired: the quiz opens on shows()
-    wizard(`<h1>Do you already listen to podcasts?</h1>
-      <div class="opts">${APPS.map(a => `<button class="opt" data-app="${a[0]}"><span class="ico" style="background:linear-gradient(140deg,${a[1]})">${svg(a[2], 24, 2)}</span><span><b>${a[0]}</b><span>${a[3] ? 'Import your shows' : 'Pick a few favorites'}</span></span><span class="chev">${svg(I.next, 18)}</span></button>`).join('')}
-      <button class="opt fresh" data-app=""><span class="ico">${svg('M12 3l2.200 5.800L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200L12 3Z', 24, 2)}</span><span><b>I’m new to podcasts</b><span>Start with what you like</span></span><span class="chev">${svg(I.next, 18)}</span></button></div>`);
-    $$('.opt').forEach(b => b.onclick = () => { const n = b.dataset.app; if (HOW[n]) { src = n; go('import'); } else go(n ? 'shows' : 'topics'); });
   },
   import() {
     wizard(`<h1>Bring your shows from ${src}</h1><ol class="steps">${HOW[src].map(s => `<li><span>${s}</span></li>`).join('')}</ol>
@@ -343,7 +334,7 @@ const views = {
     };
   },
   shows() {
-    const front = ['crime-junkie', 'serial', 'the-daily', 'the-joe-rogan-experience', 'this-american-life', 'smartless', 'dateline-nbc', 'stuff-you-should-know', 'radiolab', 'call-her-daddy', 'planet-money', '99-invisible', 'my-favorite-murder-with-karen-kilgariff-and-georgia-hardstark', 'dan-carlins-hardcore-history', 'how-i-built-this-with-guy-raz', 'casefile-true-crime', 'huberman-lab', 'the-rest-is-history', 'pod-save-america', 'criminal'].map(s => known(s) ? s : (bridges.find(b => b.s.replace(/-/g, '') === s.replace(/-/g, '')) || {}).s).filter(Boolean);
+    const front = ['crime-junkie', 'serial', 'this-american-life', 'radiolab', 's-town', 'criminal', '99-invisible', 'dan-carlins-hardcore-history', 'dateline-nbc', 'casefile-true-crime', 'dr-death', 'revisionist-history', 'the-moth', 'planet-money', 'heavyweight', 'reply-all', 'fall-of-civilizations-podcast', 'scamanda', 'slow-burn', 'welcome-to-night-vale'].map(s => known(s) ? s : (bridges.find(b => b.s.replace(/-/g, '') === s.replace(/-/g, '')) || {}).s).filter(Boolean);
     const all = [...bridges.map(b => b.s), ...Object.keys(shows)];
     wizard(`<h1>Any favorite shows?</h1><p class="sub">Big shows count too. We’ll find stories that fit.</p><p class="sub" style="margin-top:6px">Or import from <button class="link" data-src="Pocket Casts" style="margin:0 8px">Pocket Casts</button> <button class="link" data-src="Overcast">Overcast</button></p>
       <label class="search">${svg(I.find, 20)}<input type="search" placeholder="Search a show" aria-label="Search a show" autocomplete="off"></label><div class="picks"></div>`, 'Next');
@@ -360,13 +351,13 @@ const views = {
   },
   results() {
     st.done = true; keep();
-    app.innerHTML = head('For you') + `<main class="page"><h1>Your shows are here</h1><p class="sub">${answered() ? 'Save the ones that grab you. Open one to see what it’s about.' : 'You skipped the questions, so here are some we love.'}</p>
+    app.innerHTML = head('For you') + `<main class="page"><h1>Your shows are here</h1><p class="sub">${answered() ? 'Save the ones that grab you. Open one to see what it’s about.' : 'You haven’t picked any topics, so here are some we love.'}</p>
       ${shelves().map(s => `<section class="shelf"><h2>${esc(s.h)}</h2>${s.why ? `<p>${esc(s.why)}</p>` : ''}<div class="rail">${s.ids.map(pod).join('')}</div></section>`).join('')}
       <section class="bigcta g0"><div><h2>Keep digging</h2><p>All ${Object.keys(shows).length} shows, sorted into ${themes.length} kinds of story.</p></div><button class="white" data-go="feed">Explore by topic</button></section></main>`; wire();
   },
   saved() {
     app.innerHTML = head('Saved') + `<main class="page"><h1>Saved shows</h1>${st.saved.length ? `<div class="grid">${st.saved.map(pod).join('')}</div>` : `<p class="sub">Nothing saved yet. Explore a topic and swipe right on anything that grabs you.</p><button class="btn" data-go="feed" style="margin-top:22px">Explore by topic</button>`}
-      <button class="link" data-again style="margin-top:40px">Answer the questions again</button></main>`; wire(); $('[data-again]').onclick = () => { hist = []; st.picks = []; st.topics = []; keep(); go('shows', false); };
+      <button class="link" data-again style="margin-top:40px">Pick topics again</button></main>`; wire(); $('[data-again]').onclick = () => { hist = []; st.picks = []; st.topics = []; keep(); go('topics', false); };
   },
   feed() { feedView(+(q.get('at') || last)); },
 };
@@ -441,7 +432,7 @@ function deckView(slug) {
 addEventListener('keydown', e => { if (keys && !dlg.open) keys(e); });
 addEventListener('resize', () => drawStack());
 function render() { keys = null; if (dlg.open) dlg.close(); views[step](); }
-if (q.get('step') === 'deck') { step = 'feed'; deckView(q.get('t') || themes[0].s); } else { step = views[q.get('step')] ? q.get('step') : st.done ? 'results' : 'start'; if (q.has('src')) src = q.get('src'); if (ORDER.includes(step)) hist = step === 'topics' ? ['start', 'shows'] : ['start']; render(); }
+if (q.get('step') === 'deck') { step = 'feed'; deckView(q.get('t') || themes[0].s); } else { step = views[q.get('step')] ? q.get('step') : st.done ? 'results' : 'start'; if (q.has('src')) src = q.get('src'); if (ORDER.includes(step)) hist = ['start']; render(); }
 </script>
 </body>
 </html>

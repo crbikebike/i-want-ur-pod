@@ -41,13 +41,13 @@ const dealt = async (b, was) => { const ok = await b.until(`(()=>{const e=docume
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;
 const visits = [
   () => visit('Skip everything', PHONE, async (b, v) => {
-    await b.go(`${ROOT}/`); await b.tap('Take the quiz'); check('the quiz tile opens the first question', await v.at('/favorites') && await b.until(`document.body.innerText.includes('Any favorite shows?')&&!!document.querySelector('[aria-label="Step 1 of 2"]')`));
-    await b.tap('Back'); check('back returns to the two choices', await v.at('/')); await b.tap('Take the quiz'); await v.at('/favorites');
-    await b.tap('Skip'); await v.at('/topics'); await b.tap('Skip');
-    check('two skips reach recommendations', await v.at('/for-you'));
+    await b.go(`${ROOT}/`); await b.tap('Take the quiz'); check('the quiz tile opens the topics question', await v.at('/topics') && await b.until(`document.body.innerText.includes('What pulls you in?')`));
+    await b.tap('Back'); check('back returns to the two choices', await v.at('/')); await b.tap('Take the quiz'); await v.at('/topics');
+    await b.tap('Skip');
+    check('skipping reaches recommendations', await v.at('/for-you'));
     check('skipping still recommends the starters', same(await v.pods(), catalog.starters.map(title)), await v.pods());
     await b.go(`${ROOT}/`); check('a returning visitor skips the wizard', await v.at('/for-you'));
-    await b.tap('Saved'); await b.tap('Answer the questions again'); check('the wizard can run again', await v.at('/favorites') && !(await v.state()).done);
+    await b.tap('Saved'); await b.tap('Pick topics again'); check('topics can be picked again', await v.at('/topics') && !(await v.state()).done);
   }),
   () => visit('Explore first', PHONE, async (b, v) => {
     await b.go(`${ROOT}/`); await b.tap('Explore by topic'); check('the topic tile opens Explore', await v.at('/explore') && await b.until(`document.body.innerText.includes('1 of 30')`));
@@ -57,7 +57,7 @@ const visits = [
     check('it says topic everywhere, not theme', !old.length, old);
   }),
   () => visit('Catalog favorite', PHONE, async (b, v) => {
-    await b.go(`${ROOT}/quiz`); check('the old first question forwards to favorites', await v.at('/favorites'));
+    await b.go(`${ROOT}/favorites`);
     await b.tap('Serial'); await b.tap('Next'); await v.at('/topics'); await b.tap('Show my shows'); await v.at('/for-you');
     check('a catalog favorite names its shelf', same(await v.headings(), ['Because you picked Serial']), await v.headings());
     check('the favorite is not recommended back', !(await v.pods()).includes('Serial'));

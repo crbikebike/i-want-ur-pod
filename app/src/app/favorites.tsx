@@ -22,7 +22,7 @@ export default function Favorites() {
     return [...new Set([...first, ...catalog.favorites])];
   }, [term, first]);
   return (
-    <Wizard step={1} back skipTo="/topics" next={{ label: 'Next', href: '/topics' }}>
+    <Wizard back skipTo="/topics" next={{ label: 'Next', href: '/topics' }}>
       <Ask>Any favorite shows?</Ask>
       <T size={17} color={C.dim} style={{ marginTop: 12 }}>Big shows count too. We’ll find stories that fit.</T>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 6 }}>
