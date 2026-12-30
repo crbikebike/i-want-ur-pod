@@ -33,6 +33,7 @@ DEFAULT_OUT = ROOT / "catalog/catalog.db"
 SCHEMA = ROOT / "catalog/schema.sql"
 SUBJECT_THEMES = ROOT / "catalog/build/subject-themes.json"
 ADDED_THEMES = ROOT / "catalog/build/added-themes.json"
+ADDED_SHOWS = ROOT / "catalog/build/added-shows.json"
 
 
 class WouldDestroyWork(Exception):
@@ -102,7 +103,7 @@ def build(
         say(line)
 
     say("-- source")
-    for line in load_source.load(conn, source).lines():
+    for line in load_source.load(conn, source, ADDED_SHOWS).lines():
         say(line)
 
     say("-- arcs")

@@ -46,12 +46,16 @@ Still open: the portfolio link. hfab's GitHub account (`aperture-ops-bot`) can't
 
 ## The catalog, in one paragraph
 
-275 kept shows, 29,215 live episodes, 201 subjects under 33 themes (the newest theme is
+276 kept shows, 29,569 live episodes, 201 subjects under 33 themes (the newest theme is
 **Formats**: `trailer` 924 episodes, `introducing` 171 — format is the label, decided by
-the user from inside the review queue). 1,733 arcs. Run `2026-07-relabel-v176` carries
+the user from inside the review queue). 1,756 arcs. Run `2026-07-relabel-v176` carries
 ~50k label rows; `agreement` is filled on all 5,195 once-doubtful labels (3-vote
 escalation). Depth: 92 shows at 3, 183 at 4. The whole catalog provably rebuilds from
 `curation/source/` — `python3 -m catalog.build.verify_rebuild` must say "rebuild proven".
+
+Shows added after the import go in `catalog/build/added-shows.json` (first: *Dissect*, 2026-12-30).
+After adding one: ingest, arcs, labels, `depth` and `edges` rebuild, the five exporters,
+then `verify_rebuild`.
 
 ## The review loop (live, in use)
 

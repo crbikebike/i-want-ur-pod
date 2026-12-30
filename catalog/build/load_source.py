@@ -299,10 +299,25 @@ def _pick_suspects(
 # --- writing ---------------------------------------------------------------------
 
 
-def load(conn: sqlite3.Connection, source: Path) -> LoadReport:
+def read_catalog(source: Path, added_shows: Path | None = None) -> list[dict]:
+    """The original import plus shows added since. Same shape, original first."""
+    catalog = json.loads((source / "catalog.json").read_text())
+    if added_shows is None or not added_shows.is_file():
+        return catalog
+    feeds = {normalize_feed_url(r["feedUrl"]) for r in catalog}
+    for row in json.loads(added_shows.read_text(encoding="utf-8"))["shows"]:
+        key = normalize_feed_url(row["feedUrl"])
+        if key in feeds:
+            raise ValueError(f"{added_shows.name}: {row['title']!r} uses a feed the catalog already has")
+        feeds.add(key)
+        catalog.append(row)
+    return catalog
+
+
+def load(conn: sqlite3.Connection, source: Path, added_shows: Path | None = None) -> LoadReport:
     report = LoadReport()
 
-    catalog = json.loads((source / "catalog.json").read_text())
+    catalog = read_catalog(source, added_shows)
     episode_themes = _read_episode_themes(source)
     recovered = _read_recovered(source)
     combed = _read_combed(source)
