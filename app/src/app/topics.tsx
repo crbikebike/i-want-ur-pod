@@ -1,11 +1,11 @@
-import type { Metadata } from 'expo-router/server';
 import { StyleSheet, View } from 'react-native';
 import { catalog, store, useAnswers } from '../state';
 import { T, Tap } from '../ui/kit';
 import { C, THEME_WASH, useWide, web } from '../ui/theme';
 import { Ask, Wizard } from '../ui/Wizard';
+import { page } from '../lib/meta';
 
-export const generateMetadata = (): Metadata => ({ title: 'What pulls you in? | i want ur pod' });
+export const generateMetadata = () => page('topics', 'What pulls you in? | i want ur pod');
 
 export default function Topics() {
   const wide = useWide(), { topics } = useAnswers();

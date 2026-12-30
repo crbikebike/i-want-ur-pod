@@ -4,6 +4,7 @@ import type { Metadata } from 'expo-router/server';
 import { useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import type { Theme } from '../../lib/catalog';
+import { page } from '../../lib/meta';
 import { catalog, store, theme, useAnswers } from '../../state';
 import NotFound from '../+not-found';
 import { Btn, Cover, H, Icon, Round, T, Tap, TextBtn, useKeys } from '../../ui/kit';
@@ -14,7 +15,7 @@ import { C, GO, useWide, web } from '../../ui/theme';
 export const generateStaticParams = () => catalog.themes.map(t => ({ slug: t.slug }));
 export const generateMetadata = (_: unknown, params: Record<string, string | string[]>): Metadata => {
   const t = theme(String(params.slug));
-  return t ? { title: `${t.name}: ${t.deck.length} podcasts | i want ur pod`, description: t.hook } : {};
+  return t ? page(`theme/${t.slug}`, `${t.name}: ${t.deck.length} podcasts | i want ur pod`, t.hook) : {};
 };
 
 export default function ThemePage() {

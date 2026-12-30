@@ -1,13 +1,13 @@
 import { router } from 'expo-router';
-import type { Metadata } from 'expo-router/server';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { catalog, store, useAnswers } from '../state';
 import { Btn, H, Page, Pod, T, TextBtn } from '../ui/kit';
 import { ShowSheet } from '../ui/Sheet';
 import { C, useWide, web } from '../ui/theme';
+import { page } from '../lib/meta';
 
-export const generateMetadata = (): Metadata => ({ title: 'Saved shows | i want ur pod' });
+export const generateMetadata = () => page('saved', 'Saved shows | i want ur pod');
 
 export default function Saved() {
   const wide = useWide(), [open, setOpen] = useState<string | null>(null);

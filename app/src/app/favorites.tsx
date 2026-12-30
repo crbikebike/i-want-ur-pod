@@ -1,12 +1,12 @@
-import type { Metadata } from 'expo-router/server';
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { catalog, known, store, useAnswers } from '../state';
 import { Cover, Icon, T, Tap } from '../ui/kit';
 import { C, F, useWide, web } from '../ui/theme';
 import { Ask, Wizard } from '../ui/Wizard';
+import { page } from '../lib/meta';
 
-export const generateMetadata = (): Metadata => ({ title: 'Your favorite shows | i want ur pod' });
+export const generateMetadata = () => page('favorites', 'Your favorite shows | i want ur pod');
 
 const ALL = [...Object.keys(catalog.known), ...Object.keys(catalog.shows)];
 const LIMIT = 20;

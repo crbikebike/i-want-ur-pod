@@ -1,6 +1,6 @@
 import * as DocumentPicker from 'expo-document-picker';
 import { router, useLocalSearchParams } from 'expo-router';
-import type { Metadata } from 'expo-router/server';
+import { page } from '../../lib/meta';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { matchFeeds, readOpml } from '../../lib/opml';
@@ -15,7 +15,7 @@ const HOW: Record<string, { name: string; steps: string[] }> = {
   overcast: { name: 'Overcast', steps: ['Sign in at overcast.fm/account in your browser.', 'Choose Export OPML and save the file.', 'Come back here and choose that file.'] },
 };
 export const generateStaticParams = () => Object.keys(HOW).map(app => ({ app }));
-export const generateMetadata = (): Metadata => ({ title: 'Bring your shows | i want ur pod' });
+export const generateMetadata = (_: unknown, params: Record<string, string | string[]>) => page(`import/${params.app}`, 'Bring your shows | i want ur pod');
 
 export default function Import() {
   const how = HOW[useLocalSearchParams<{ app: string }>().app] ?? HOW['pocket-casts'];

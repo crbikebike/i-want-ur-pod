@@ -1,13 +1,13 @@
 import { router } from 'expo-router';
-import type { Metadata } from 'expo-router/server';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { store } from '../state';
 import { Icon, T, Tap, type IconName } from '../ui/kit';
 import { C, web } from '../ui/theme';
 import { Ask, Wizard } from '../ui/Wizard';
+import { page } from '../lib/meta';
 
-export const generateMetadata = (): Metadata => ({ title: 'i want ur pod: podcasts that tell a story', description: 'Three quick questions, then story-driven and investigative podcasts picked for you.' });
+export const generateMetadata = () => page('', 'i want ur pod: podcasts that tell a story');
 
 const APPS: { name: string; does: string; icon: IconName; from: string; to: string; go: () => void }[] = [
   { name: 'Apple Podcasts', does: 'Pick a few favorites', icon: 'apple', from: '#B14CF0', to: '#7C3AED', go: () => router.push('/favorites') },

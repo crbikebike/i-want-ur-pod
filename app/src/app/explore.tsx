@@ -1,7 +1,6 @@
 // Browse, never judge: 30 themes are a menu, so this scrolls vertically and asks nothing.
 // See docs/patterns-from-swift.md section 1.
 import { router } from 'expo-router';
-import type { Metadata } from 'expo-router/server';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import type { Theme } from '../lib/catalog';
@@ -9,8 +8,9 @@ import { catalog } from '../state';
 import { Brand, Cover, Go, H, Icon, Round, T, Tap, useKeys } from '../ui/kit';
 import { Sheet } from '../ui/Sheet';
 import { C, THEME_WASH, useWide, web } from '../ui/theme';
+import { page } from '../lib/meta';
 
-export const generateMetadata = (): Metadata => ({ title: 'Explore by theme | i want ur pod', description: 'Con artists, cold cases, cults and cover-ups: story podcasts sorted into 30 kinds of story.' });
+export const generateMetadata = () => page('explore', 'Explore by theme | i want ur pod', 'Con artists, cold cases, cults and cover-ups: story podcasts sorted into 30 kinds of story.');
 
 const themes = catalog.themes;
 let last = 0; // coming back from a deck lands on the theme it was opened from

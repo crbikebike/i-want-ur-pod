@@ -8,7 +8,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openChrome, sleep } from './chrome.mjs';
 
-const PORT = Number(process.env.PORT ?? 8791), LIVE = process.argv.includes('--live'), ROOT = LIVE ? 'https://crbikebike.github.io/i-want-ur-pod' : `http://127.0.0.1:${PORT}/i-want-ur-pod`;
+const PUBLIC = 'https://crbikebike.github.io/i-want-ur-pod';
+const PORT = Number(process.env.PORT ?? 8791), LIVE = process.argv.includes('--live'), ROOT = LIVE ? PUBLIC : `http://127.0.0.1:${PORT}/i-want-ur-pod`;
 const shots = process.argv.includes('--shots') ? process.argv[process.argv.indexOf('--shots') + 1] : null;
 const catalog = JSON.parse(readFileSync(new URL('../data/catalog.json', import.meta.url)));
 const server = LIVE ? null : spawn(process.execPath, [new URL('serve.mjs', import.meta.url).pathname, String(PORT)], { stdio: ['ignore', 'pipe', 'ignore'] });
@@ -105,6 +106,16 @@ const visits = [
     const bad = [], titles = new Set();
     await Promise.all(paths.map(async p => { const r = await fetch(`${ROOT}/${p}`), t = (await r.text()).match(/<title>([^<]+)/)?.[1]; if (r.status !== 200 || !t) bad.push(p); titles.add(t); }));
     check('every page loads directly with a title', !bad.length && titles.size >= paths.length - 1, bad);
+    const share = [];
+    await Promise.all(paths.map(async p => {
+      const html = await (await fetch(`${ROOT}/${p}`)).text(), tag = k => html.match(new RegExp(`<meta (?:property|name)="${k}" content="([^"]*)"`))?.[1];
+      const here = `${PUBLIC}/${p}`;
+      if (tag('og:title') !== html.match(/<title>([^<]+)/)?.[1] || !tag('og:description') || tag('og:description') !== tag('description') || tag('og:url') !== here || tag('og:image') !== `${PUBLIC}/share.jpg` || tag('twitter:card') !== 'summary_large_image' || !html.includes(`<link rel="canonical" href="${here}"`)) share.push(p);
+    }));
+    check('every page has share tags for its own address', !share.length, share);
+    const html = await (await fetch(`${ROOT}/`)).text(), files = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*href="([^"]+)"/g)].map(m => new URL(m[1], ROOT).href);
+    const got = await Promise.all([...files, `${ROOT}/share.jpg`].map(async u => { const r = await fetch(u); return [r.status, r.headers.get('content-type'), (await r.arrayBuffer()).byteLength]; }));
+    check('the icons and share image load as images', files.length === 3 && got.every(([st, type, size]) => st === 200 && type.startsWith('image/') && size < 5e6), got);
     for (const p of paths.slice(0, 8)) { await b.go(`${ROOT}/${p}`, 100); const o = await b.js('document.documentElement.scrollWidth-innerWidth'); if (o > 0) bad.push(`${p} +${o}`); }
     check('no page scrolls sideways', !bad.length, bad);
     check('no file is missing', !(await b.js(`performance.getEntriesByType('resource').filter(e=>e.responseStatus>=400).map(e=>e.name)`)).length);

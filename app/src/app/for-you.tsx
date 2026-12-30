@@ -1,4 +1,3 @@
-import type { Metadata } from 'expo-router/server';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { shelves } from '../lib/recommend';
@@ -6,8 +5,9 @@ import { catalog, useAnswers } from '../state';
 import { Go, H, Page, Pod, T, TextBtn } from '../ui/kit';
 import { ShowSheet } from '../ui/Sheet';
 import { C, THEME_WASH, useWide, web } from '../ui/theme';
+import { page } from '../lib/meta';
 
-export const generateMetadata = (): Metadata => ({ title: 'Shows for you | i want ur pod', description: 'Story-driven and investigative podcasts, each with the reason it was picked.' });
+export const generateMetadata = () => page('for-you', 'Shows for you | i want ur pod', 'Story-driven and investigative podcasts, each with the reason it was picked.');
 
 export default function ForYou() {
   const wide = useWide(), a = useAnswers(), [open, setOpen] = useState<string | null>(null);

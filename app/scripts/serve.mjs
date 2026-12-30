@@ -8,7 +8,7 @@ import { createGzip } from 'node:zlib';
 
 const [port = '8781', host = '127.0.0.1'] = process.argv.slice(2);
 const BASE = '/i-want-ur-pod', DIST = resolve(import.meta.dirname, '../dist');
-const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TYPE = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const isFile = p => existsSync(p) && statSync(p).isFile();
 
 createServer((req, res) => {

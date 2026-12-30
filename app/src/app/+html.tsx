@@ -20,6 +20,9 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E0B12" />
         <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F2F1F6" />
+        <link rel="icon" href={`${base}/favicon.ico`} sizes="32x32" />
+        <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+        <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
         <link rel="preload" href={`${base}/fonts/plex-mono-latin.woff2`} as="font" type="font/woff2" crossOrigin="" />
         <style dangerouslySetInnerHTML={{ __html: `${fonts}.boot #root{visibility:hidden}` }} />
         <script dangerouslySetInnerHTML={{ __html: boot }} />
