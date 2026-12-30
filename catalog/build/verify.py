@@ -21,7 +21,7 @@ import sys
 import time
 from pathlib import Path
 
-from catalog.build import fingerprint, migrate
+from catalog.build import fingerprint, load_source, migrate
 from catalog.build.labels import CURRENT_RUN
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -51,7 +51,7 @@ class Gate:
 
 
 def source_counts(source: Path) -> dict[str, int]:
-    catalog = json.loads((source / "catalog.json").read_text())
+    catalog = load_source.read_catalog(source, ROOT / "catalog/build/added-shows.json")
     themes = json.loads((source / "themes.json").read_text())
     added_path = ROOT / "catalog/build/added-themes.json"
     if added_path.is_file():

@@ -200,6 +200,9 @@ def _shares_subject(conn, report) -> None:
     for. This is the edge that actually finds a good recommendation: two shows can share a
     browse theme and have nothing in common, but sharing a subject profile means they
     genuinely dig at the same thing.
+
+    Subjects under the Formats theme (trailers, cross-promos) are left out. They say what
+    kind of episode it is, not what it is about, and nearly every show has a trailer.
     """
     vectors = defaultdict(dict)
     names = {}
@@ -207,7 +210,8 @@ def _shares_subject(conn, report) -> None:
         "SELECT e.show_id, s.id, s.name, count(*) FROM episode_labels el "
         "JOIN episodes e ON e.id = el.episode_id "
         "JOIN subjects s ON s.id = el.subject_id "
-        "WHERE el.role = 'primary' AND el.run_id = ? "
+        "JOIN themes t ON t.id = s.theme_id "
+        "WHERE el.role = 'primary' AND el.run_id = ? AND t.slug <> 'formats' "
         "  AND e.deleted_at IS NULL AND s.deleted_at IS NULL "
         "GROUP BY e.show_id, s.id", (CURRENT_RUN,)
     ):
