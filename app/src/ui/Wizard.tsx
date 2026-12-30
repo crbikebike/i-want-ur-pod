@@ -1,4 +1,4 @@
-// The first-run wizard's frame: progress, back, skip, and the covers that re-sort as someone answers.
+// The first-run wizard's frame: back, skip, and the covers that re-sort as someone answers.
 import { router, type Href } from 'expo-router';
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -7,13 +7,12 @@ import { catalog, useAnswers } from '../state';
 import { Brand, Btn, Cover, H, Round, T, TextBtn } from './kit';
 import { C, useWide, web } from './theme';
 
-/** The question on each step, larger on desktop. */
+/** A page’s question, larger on desktop. */
 export const Ask = ({ children }: { children: ReactNode }) => { const wide = useWide(); return <H size={wide ? 43 : 32} style={{ maxWidth: wide ? 560 : 420 }}>{children}</H>; };
 
-/** No step means the first screen: no progress, no skip. */
-type Props = { step?: 1 | 2 | 3; skipTo?: Href; onSkip?: () => void; next?: { label: string; href: Href; onPress?: () => void }; back?: boolean; children: ReactNode };
+type Props = { skipTo?: Href; onSkip?: () => void; next?: { label: string; href: Href; onPress?: () => void }; back?: boolean; children: ReactNode };
 
-export function Wizard({ step, skipTo, onSkip, next, back, children }: Props) {
+export function Wizard({ skipTo, onSkip, next, back, children }: Props) {
   const wide = useWide(), a = useAnswers();
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const n = shelves(catalog, a).flatMap(s => s.shows).length;
@@ -23,12 +22,9 @@ export function Wizard({ step, skipTo, onSkip, next, back, children }: Props) {
         <View style={[s.top, wide && { height: 96 }]}>
           {back && <Round icon="back" label="Back" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />}
           <Brand />
-          {step && <View role="img" aria-label={`Step ${step} of 4`} style={{ flex: 1, flexDirection: 'row', gap: 6 }}>
-            {[1, 2, 3, 4].map(i => <View key={i} style={s.seg}><View style={{ height: 5, borderRadius: 3, backgroundColor: C.accent, width: i < step ? '100%' : i === step ? '55%' : 0 }} /></View>)}
-          </View>}
-          {skipTo && <TextBtn label="Skip" style={{ alignSelf: 'center' }} onPress={() => { onSkip?.(); router.push(skipTo); }} />}
+          {skipTo && <TextBtn label="Skip" style={{ alignSelf: 'center', marginLeft: 'auto' }} onPress={() => { onSkip?.(); router.push(skipTo); }} />}
         </View>
-        <View style={{ paddingTop: wide ? 20 : 8, paddingBottom: next ? 150 : step ? 50 : 24 }}>{children}</View>
+        <View style={{ paddingTop: wide ? 20 : 8, paddingBottom: next ? 150 : 24 }}>{children}</View>
       </View>
       {wide && <Wall slugs={stack(catalog, a, 18)} />}
       {next && (
@@ -60,7 +56,6 @@ function Wall({ slugs }: { slugs: string[] }) {
 const s = StyleSheet.create({
   split: web({ flexDirection: 'row', gap: 'clamp(40px, 5vw, 90px)', paddingLeft: 'clamp(40px, 6vw, 110px)' }),
   top: { flexDirection: 'row', alignItems: 'center', gap: 14, height: 72 },
-  seg: { flex: 1, height: 5, borderRadius: 3, backgroundColor: C.chip, overflow: 'hidden' },
   foot: web({ position: 'fixed', zIndex: 20, bottom: 'max(12px, env(safe-area-inset-bottom))', flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, paddingLeft: 14, borderRadius: 26, backgroundColor: C.bar, boxShadow: `inset 0 0 0 1px ${C.line}, 0 14px 34px -12px rgba(0,0,0,.55)` }),
   footWide: web({ left: 'clamp(40px, 6vw, 110px)', bottom: 26, paddingLeft: 22 }),
   mini: web({ width: 42, height: 42, marginRight: -14, boxShadow: `0 0 0 2px ${C.bg}` }),

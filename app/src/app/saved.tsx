@@ -23,7 +23,7 @@ export default function Saved() {
           <Btn label="Explore by topic" href="/explore" />
         </View>
       )}
-      <TextBtn label="Answer the questions again" style={{ marginTop: 40 }} onPress={() => { store.restart(); router.push('/quiz'); }} />
+      <TextBtn label="Pick topics again" style={{ marginTop: 40 }} onPress={() => { store.restart(); router.push('/topics'); }} />
       <ShowSheet slug={open} onClose={() => setOpen(null)} />
     </Page>
   );

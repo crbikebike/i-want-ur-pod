@@ -35,7 +35,8 @@ site. It already has an i want ur pod image. The GitHub copy is newer than
 **Live since 2026-12-28:** https://crbikebike.github.io/i-want-ur-pod/, served from `gh-pages`,
 before playback exists. `node scripts/check-site.mjs --live` checks the public copy.
 Share tags, share image and icon went live 2026-12-29 (`app/src/lib/meta.ts`, `app/scripts/brand.mjs`).
-First screen (`/`) offers two choices, quiz or explore by topic. The quiz starts at `/quiz`.
+First screen (`/`) offers two choices, quiz or explore by topic. The quiz is one question, topics.
+The "which app" screen was removed. `/favorites` and `/import/*` still exist but nothing links to them.
 Visible text says "topic"; code, data and `/theme/` addresses still say theme.
 Next: Job 3 (show page and playback), desktop mockups first.
 

@@ -22,7 +22,7 @@ export default function Start() {
       <Ask>{'Podcasts that\ntell a story'}</Ask>
       <T size={17} color={C.dim} style={{ marginTop: 12 }}>How do you want to find yours?</T>
       <View style={[s.ways, wide && web({ height: 'calc(100dvh - 296px)' })]}>
-        <Way href="/quiz" title="Take the quiz" line="Answer 3 questions to find shows you’ll love" wash="linear-gradient(155deg, #E2502F, #A82A0B 80%)">
+        <Way href="/topics" title="Take the quiz" line="Answer 1 question to find shows you’ll love" wash="linear-gradient(155deg, #E2502F, #A82A0B 80%)">
           {/* Desktop already has the first 18 on its wall. */}
           <View style={s.fan}>{covers.slice(...(wide ? [18, 23] : [0, 5])).map((slug, i) => <Cover key={slug} slug={slug} radius={18} letter={34} px={300} style={[s.card, { transform: [{ rotate: TILT[i] }] }]} />)}</View>
         </Way>
@@ -34,7 +34,7 @@ export default function Start() {
   );
 }
 
-function Way({ href, title, line, wash, children }: { href: '/quiz' | '/explore'; title: string; line: string; wash: string; children: ReactNode }) {
+function Way({ href, title, line, wash, children }: { href: '/topics' | '/explore'; title: string; line: string; wash: string; children: ReactNode }) {
   return (
     <Go href={href} aria-label={`${title}. ${line}`} style={[s.way, web({ backgroundImage: wash })]}>
       <View aria-hidden style={s.art}>{children}</View>

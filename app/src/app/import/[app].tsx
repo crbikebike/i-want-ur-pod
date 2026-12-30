@@ -33,7 +33,7 @@ export default function Import() {
       : 'We couldn’t find any podcasts in that file. Export it again as OPML, or pick favorites instead.');
   };
   return (
-    <Wizard step={1} back skipTo="/favorites">
+    <Wizard back skipTo="/favorites">
       <Ask>Bring your shows from {how.name}</Ask>
       <View role="list" style={{ gap: 16, marginVertical: 24 }}>
         {how.steps.map((t, i) => <View role="listitem" key={t} style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>

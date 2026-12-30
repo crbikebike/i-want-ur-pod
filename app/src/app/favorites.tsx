@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { catalog, known, store, useAnswers } from '../state';
-import { Cover, Icon, T, Tap } from '../ui/kit';
+import { Cover, Icon, T, Tap, TextBtn } from '../ui/kit';
 import { C, F, useWide, web } from '../ui/theme';
 import { Ask, Wizard } from '../ui/Wizard';
 import { page } from '../lib/meta';
@@ -22,9 +22,14 @@ export default function Favorites() {
     return [...new Set([...first, ...catalog.favorites])];
   }, [term, first]);
   return (
-    <Wizard step={2} back skipTo="/topics" next={{ label: 'Next', href: '/topics' }}>
+    <Wizard back skipTo="/topics" next={{ label: 'Next', href: '/topics' }}>
       <Ask>Any favorite shows?</Ask>
       <T size={17} color={C.dim} style={{ marginTop: 12 }}>Big shows count too. We’ll find stories that fit.</T>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 6 }}>
+        <T color={C.dim}>Or import from</T>
+        <TextBtn label="Pocket Casts" href="/import/pocket-casts" style={{ alignSelf: 'center' }} />
+        <TextBtn label="Overcast" href="/import/overcast" style={{ alignSelf: 'center' }} />
+      </View>
       <View style={s.search}>
         <Icon name="find" size={20} />
         <TextInput value={q} onChangeText={t => { if (!t.trim()) setFirst(picks.filter(p => known(p))); setQ(t); }} placeholder="Search a show" placeholderTextColor={C.faint} aria-label="Search a show" autoComplete="off" autoCorrect={false} inputMode="search" style={s.input} />
@@ -47,7 +52,7 @@ export default function Favorites() {
   );
 }
 const s = StyleSheet.create({
-  search: web({ flexDirection: 'row', alignItems: 'center', gap: 10, height: 52, marginTop: 22, paddingHorizontal: 16, borderRadius: 16, backgroundColor: C.surface, boxShadow: `inset 0 0 0 1px ${C.line}` }),
+  search: web({ flexDirection: 'row', alignItems: 'center', gap: 10, height: 52, marginTop: 8, paddingHorizontal: 16, borderRadius: 16, backgroundColor: C.surface, boxShadow: `inset 0 0 0 1px ${C.line}` }),
   input: { flex: 1, minWidth: 0, height: 52, fontFamily: F.body, fontSize: 17, color: C.text },
   grid: web({ display: 'grid', gap: 12, rowGap: 16, marginTop: 20, alignItems: 'start' }),
   on: web({ borderRadius: 16, boxShadow: `0 0 0 4px ${C.mint}`, transform: 'scale(.95)' }),

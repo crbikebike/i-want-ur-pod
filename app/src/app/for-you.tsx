@@ -15,8 +15,8 @@ export default function ForYou() {
   return (
     <Page on="For you">
       <H size={wide ? 42 : 30}>Your shows are here</H>
-      <T size={17} color={C.dim} style={{ marginTop: 12 }}>{answered ? 'Save the ones that grab you. Open one to see what it’s about.' : 'You haven’t answered the questions, so here are some we love.'}</T>
-      {!answered && <TextBtn label="Answer three quick questions" href="/favorites" />}
+      <T size={17} color={C.dim} style={{ marginTop: 12 }}>{answered ? 'Save the ones that grab you. Open one to see what it’s about.' : 'You haven’t picked any topics, so here are some we love.'}</T>
+      {!answered && <TextBtn label="Pick your topics" href="/topics" />}
       {shelves(catalog, a).map(shelf => (
         <View role="region" aria-label={shelf.title} key={shelf.title} style={{ marginTop: 34 }}>
           <H level={2} size={19.500}>{shelf.title}</H>
