@@ -34,7 +34,10 @@ site. It already has an i want ur pod image. The GitHub copy is newer than
 
 **Live since 2026-12-28:** https://crbikebike.github.io/i-want-ur-pod/, served from `gh-pages`,
 before playback exists. `node scripts/check-site.mjs --live` checks the public copy.
-Next: Job 3 (show page and playback), desktop mockups first.
+Share tags, share image and icon went live 2026-12-29 (`app/src/lib/meta.ts`, `app/scripts/brand.mjs`).
+Now: a new first screen with two choices, quiz or explore by topic. Mocked as `start()` in
+`design/kit/screens/web-discover.html`, waiting for approval. Not in `app/` yet.
+After that: Job 3 (show page and playback), desktop mockups first.
 
 Still open: the portfolio link. hfab's GitHub account (`aperture-ops-bot`) can't push to
 `crbikebike/portfolio`. The edit is one "see it live" link on the i want ur pod card in

@@ -77,6 +77,20 @@
   .pitch { font-size: 1.02rem; line-height: 1.45; color: var(--accent-text); font-weight: 700; margin-bottom: 14px; max-width: 34ch; }
   h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.7rem); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
   .sub { margin-top: 12px; font-size: 1.05rem; line-height: 1.5; color: var(--text-dim); max-width: 46ch; }
+  /* first screen: two ways in, same size */
+  .wiz.two .wiz-main { padding-bottom: 24px; display: flex; flex-direction: column; }
+  .ways { flex: 1; display: grid; gap: 14px; margin-top: 24px; grid-auto-rows: minmax(200px, 1fr); max-height: 580px; }
+  .way { position: relative; overflow: hidden; border-radius: 26px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; box-shadow: 0 18px 36px -22px rgba(0,0,0,.7); transition: transform .25s var(--ease-spring); }
+  .way:active { transform: scale(.98); }
+  .way b { font-family: var(--font-display); font-size: 1.65rem; letter-spacing: -.03em; line-height: 1.1; } .way > span:last-child { margin-top: 7px; font-size: 1.05rem; font-weight: 600; }
+  .way.quiz { background: linear-gradient(155deg, #E2502F, #A82A0B 80%); } .way.topics-way { background: linear-gradient(155deg, #5B49DB, #33267F 80%); }
+  .way .art { flex: 1; min-height: 0; margin: -22px -22px 16px; overflow: hidden; position: relative; }
+  .way .em-wall { position: absolute; inset: 0 -30px auto -14px; display: grid; grid-template-columns: repeat(auto-fill, 58px); gap: 10px; padding-top: 16px; transform: rotate(-4deg); }
+  .way .em-wall i { font-style: normal; height: 58px; border-radius: 17px; display: grid; place-items: center; font-size: 1.75rem; box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+  .way .qs { position: absolute; inset: 20px 22px 6px; display: flex; align-items: center; }
+  .way .qs i { height: min(100%, 150px); aspect-ratio: .82; flex: 0 1 auto; min-width: 0; margin-right: -12px; border-radius: 18px; display: grid; place-items: center; background: #FFF1E2; color: #A82A0B; box-shadow: 0 10px 20px -8px rgba(60,10,0,.7); }
+  .way .qs i:nth-child(1) { transform: rotate(-7deg); } .way .qs i:nth-child(2) { background: #FFC24D; color: #5A2A00; transform: translateY(-3px) rotate(2deg); } .way .qs i:nth-child(3) { background: #34E0C4; color: #04352B; transform: translateY(3px) rotate(8deg); }
+  .way .qs svg { width: 52%; height: auto; }
   .opts { display: grid; gap: 10px; margin-top: 24px; }
   .opt { display: flex; align-items: center; gap: 14px; min-height: 68px; padding: 12px 16px 12px 14px; border-radius: var(--r-md); background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline); transition: transform .25s var(--ease-spring); }
   .opt:active { transform: scale(.98); }
@@ -270,7 +284,7 @@ const stack = n => { const s = shelves(), out = []; for (let i = 0; out.length <
 const total = () => new Set(shelves().flatMap(s => s.ids)).size;
 
 /* ---------- wizard ---------- */
-const ORDER = ['app', 'shows', 'topics', 'results']; let hist = [], step = 'app', src = 'Pocket Casts';
+const ORDER = ['app', 'shows', 'topics', 'results']; let hist = [], step = 'start', src = 'Pocket Casts';
 const go = (s, push = true) => { if (push && step !== s) hist.push(step); step = s; render(); scrollTo(0, 0); };
 const answered = () => st.picks.length || st.topics.length;
 function wizard(body, next) {
@@ -301,8 +315,15 @@ const APPS = [['Apple Podcasts', '#B14CF0,#7C3AED', 'M12 4a7 7 0 0 0-4 12.700M16
 const HOW = { 'Pocket Casts': ['In Pocket Casts, open <b>Profile</b>, then <b>Settings</b>.', 'Choose <b>Import &amp; Export OPML</b>, then <b>Save file</b>.', 'Come back here and choose that file.'],
   'Overcast': ['Sign in at <b>overcast.fm/account</b> in your browser.', 'Choose <b>Export OPML</b> and save the file.', 'Come back here and choose that file.'] };
 const views = {
+  start() {
+    app.innerHTML = `<main class="wiz two"><div class="wiz-top"><span class="brand">i want ur pod</span></div>
+      <div class="wiz-main"><h1>Podcasts that tell a story</h1><p class="sub">How do you want to find yours?</p><div class="ways">
+        <button class="way quiz" data-go="app" aria-label="Take the quiz: three questions, then shows picked for you"><span class="art" aria-hidden="true"><span class="qs">${['M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H5a1 1 0 0 1-1-1v-4ZM20 15h-3v5h2a1 1 0 0 0 1-1v-4Z', 'M12 20S4 15 4 9.500A4.300 4.300 0 0 1 12 7a4.300 4.300 0 0 1 8 2.500C20 15 12 20 12 20Z', 'M12 3l2.200 5.800L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200L12 3Z'].map(d => `<i>${svg(d, 60, 2)}</i>`).join('')}</span></span><b>Take the quiz</b><span>Three questions. Shows picked for you.</span></button>
+        <button class="way topics-way" data-go="feed" aria-label="Explore by topic: browse ${themes.length} kinds of story"><span class="art" aria-hidden="true"><span class="em-wall">${[...themes.keys(), ...themes.keys()].map(i => `<i class="g${themes[i].g}">${themes[i].emoji}</i>`).join('')}</span></span><b>Explore by topic</b><span>Browse ${themes.length} kinds of story</span></button></div></div>
+      <div class="wall" aria-hidden="true"></div></main>`; wire(); drawStack();
+  },
   app() {
-    wizard(`<p class="pitch">Podcasts that tell a story. Three quick questions and we’ll find yours.</p><h1>Do you already listen to podcasts?</h1>
+    wizard(`<h1>Do you already listen to podcasts?</h1>
       <div class="opts">${APPS.map(a => `<button class="opt" data-app="${a[0]}"><span class="ico" style="background:linear-gradient(140deg,${a[1]})">${svg(a[2], 24, 2)}</span><span><b>${a[0]}</b><span>${a[3] ? 'Import your shows' : 'Pick a few favorites'}</span></span><span class="chev">${svg(I.next, 18)}</span></button>`).join('')}
       <button class="opt fresh" data-app=""><span class="ico">${svg('M12 3l2.200 5.800L20 11l-5.800 2.200L12 19l-2.200-5.800L4 11l5.800-2.200L12 3Z', 24, 2)}</span><span><b>I’m new to podcasts</b><span>Start with what you like</span></span><span class="chev">${svg(I.next, 18)}</span></button></div>`);
     $$('.opt').forEach(b => b.onclick = () => { const n = b.dataset.app; if (HOW[n]) { src = n; go('import'); } else go(n ? 'shows' : 'topics'); });
@@ -341,11 +362,11 @@ const views = {
     st.done = true; keep();
     app.innerHTML = head('For you') + `<main class="page"><h1>Your shows are here</h1><p class="sub">${answered() ? 'Save the ones that grab you. Open one to see what it’s about.' : 'You skipped the questions, so here are some we love.'}</p>
       ${shelves().map(s => `<section class="shelf"><h2>${esc(s.h)}</h2>${s.why ? `<p>${esc(s.why)}</p>` : ''}<div class="rail">${s.ids.map(pod).join('')}</div></section>`).join('')}
-      <section class="bigcta g0"><div><h2>Keep digging</h2><p>All ${Object.keys(shows).length} shows, sorted into ${themes.length} kinds of story.</p></div><button class="white" data-go="feed">Explore by theme</button></section></main>`; wire();
+      <section class="bigcta g0"><div><h2>Keep digging</h2><p>All ${Object.keys(shows).length} shows, sorted into ${themes.length} kinds of story.</p></div><button class="white" data-go="feed">Explore by topic</button></section></main>`; wire();
   },
   saved() {
-    app.innerHTML = head('Saved') + `<main class="page"><h1>Saved shows</h1>${st.saved.length ? `<div class="grid">${st.saved.map(pod).join('')}</div>` : `<p class="sub">Nothing saved yet. Explore a theme and swipe right on anything that grabs you.</p><button class="btn" data-go="feed" style="margin-top:22px">Explore by theme</button>`}
-      <button class="link" data-again style="margin-top:40px">Answer the questions again</button></main>`; wire(); $('[data-again]').onclick = () => { hist = []; st.picks = []; st.topics = []; keep(); go('app', false); };
+    app.innerHTML = head('Saved') + `<main class="page"><h1>Saved shows</h1>${st.saved.length ? `<div class="grid">${st.saved.map(pod).join('')}</div>` : `<p class="sub">Nothing saved yet. Explore a topic and swipe right on anything that grabs you.</p><button class="btn" data-go="feed" style="margin-top:22px">Explore by topic</button>`}
+      <button class="link" data-again style="margin-top:40px">Answer the questions again</button></main>`; wire(); $('[data-again]').onclick = () => { hist = []; st.picks = []; st.topics = []; keep(); go('start', false); };
   },
   feed() { feedView(+(q.get('at') || last)); },
 };
@@ -369,21 +390,21 @@ function sheet(id, onSave) {
 dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
 
 /* ---------- theme feed ---------- */
-let last = 0;
+let last = 0; const home = () => st.done ? 'results' : 'start';
 const jumpRow = (t, i) => `<button class="jump" data-i="${i}"><span class="em g${t.g}">${t.emoji}</span><span>${esc(t.n)}</span><span>${t.deck.length}</span></button>`;
 function feedView(at) {
-  app.innerHTML = `<main class="full feedview"><nav class="rail-nav" aria-label="Themes"><div class="rn-head"><button class="round" data-out aria-label="Back to your shows">${svg(I.back)}</button><span class="brand">Explore by theme</span></div><div class="rn-list">${themes.map(jumpRow).join('')}</div></nav>
+  app.innerHTML = `<main class="full feedview"><nav class="rail-nav" aria-label="Themes"><div class="rn-head"><button class="round" data-out aria-label="Back">${svg(I.back)}</button><span class="brand">Explore by topic</span></div><div class="rn-list">${themes.map(jumpRow).join('')}</div></nav>
     <div class="mainpane"><div class="feed" tabindex="0" aria-label="Themes">${themes.map((t, i) => `<section class="slide g${t.g}" data-i="${i}"><span class="wm" aria-hidden="true">${t.emoji}</span><h2>${esc(t.n)}</h2><p class="hook">${esc(t.hook)}</p><div class="fan" aria-hidden="true">${t.deck.slice(0, 5).map(x => cover(x)).join('')}</div><button class="white" data-dive="${t.s}">See ${t.deck.length} shows</button></section>`).join('')}</div>
-    <div class="over"><button class="dark-pill" data-out aria-label="Back to your shows">${svg(I.back)}</button><button class="dark-pill" data-list><span id="n"></span>${svg(I.down, 16, 2.6)}</button></div><div class="cue">${svg(I.up)}<span>${matchMedia('(min-width:960px)').matches ? 'Scroll or press the arrow keys' : 'Swipe up'}</span></div></div></main>`;
+    <div class="over"><button class="dark-pill" data-out aria-label="Back">${svg(I.back)}</button><button class="dark-pill" data-list><span id="n"></span>${svg(I.down, 16, 2.6)}</button></div><div class="cue">${svg(I.up)}<span>${matchMedia('(min-width:960px)').matches ? 'Scroll or press the arrow keys' : 'Swipe up'}</span></div></div></main>`;
   const feed = $('.feed'), slides = $$('.slide'); let cur = -1;
   const mark = () => { const i = Math.round(feed.scrollTop / feed.clientHeight); if (i === cur) return; cur = last = i; $('#n').textContent = `${i + 1} of ${themes.length}`; if (i > at) $('.cue').style.opacity = 0;
     $$('.rn-list .jump').forEach((b, k) => { k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); if (k === i) b.scrollIntoView({ block: 'nearest' }); }); };
   const to = (i, smooth) => feed.scrollTo({ top: Math.max(0, Math.min(themes.length - 1, i)) * feed.clientHeight, behavior: smooth ? 'smooth' : 'instant' });
   feed.onscroll = mark; to(at); mark(); feed.focus({ preventScroll: true });
-  keys = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); to(cur + (e.key === 'ArrowDown' ? 1 : -1), true); } else if (e.key === 'Escape') go('results'); };
-  $$('[data-out]').forEach(b => b.onclick = () => go('results')); $$('[data-dive]').forEach(b => b.onclick = () => deckView(b.dataset.dive));
+  keys = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); to(cur + (e.key === 'ArrowDown' ? 1 : -1), true); } else if (e.key === 'Escape') go(home()); };
+  $$('[data-out]').forEach(b => b.onclick = () => go(home())); $$('[data-dive]').forEach(b => b.onclick = () => deckView(b.dataset.dive));
   $$('.rn-list .jump').forEach(b => b.onclick = () => to(+b.dataset.i));
-  $('[data-list]').onclick = () => { dlg.innerHTML = `<div class="sheet-top"><div></div><div><h2>Jump to a theme</h2></div><button class="round" aria-label="Close">${svg(I.x)}</button></div>` + themes.map(jumpRow).join('');
+  $('[data-list]').onclick = () => { dlg.innerHTML = `<div class="sheet-top"><div></div><div><h2>Jump to a topic</h2></div><button class="round" aria-label="Close">${svg(I.x)}</button></div>` + themes.map(jumpRow).join('');
     $$('.jump', dlg).forEach((b, k) => { if (k === cur) b.setAttribute('aria-current', 'true'); b.onclick = () => { dlg.close(); to(k); }; }); $('.round', dlg).onclick = () => dlg.close(); dlg.showModal(); };
 }
 
@@ -420,7 +441,7 @@ function deckView(slug) {
 addEventListener('keydown', e => { if (keys && !dlg.open) keys(e); });
 addEventListener('resize', () => drawStack());
 function render() { keys = null; if (dlg.open) dlg.close(); views[step](); }
-if (q.get('step') === 'deck') { step = 'feed'; deckView(q.get('t') || themes[0].s); } else { step = views[q.get('step')] ? q.get('step') : st.done ? 'results' : 'app'; if (q.has('src')) src = q.get('src'); if (step !== 'app' && ORDER.includes(step)) hist = ['app']; render(); }
+if (q.get('step') === 'deck') { step = 'feed'; deckView(q.get('t') || themes[0].s); } else { step = views[q.get('step')] ? q.get('step') : st.done ? 'results' : 'start'; if (q.has('src')) src = q.get('src'); if (step === 'app') hist = ['start']; else if (ORDER.includes(step)) hist = ['start', 'app']; render(); }
 </script>
 </body>
 </html>
