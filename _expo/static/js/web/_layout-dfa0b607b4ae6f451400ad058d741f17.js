@@ -1,2 +1,0 @@
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return c}});var t=r(d[0]),n=r(d[1]);r(d[2]);var u=r(d[3]);function c(){return(0,n.useEffect)(()=>{requestAnimationFrame(()=>{document.documentElement.className=''})},[]),(0,u.jsx)(t.Slot,{})}},815,[103,12,816,107]);
-__d(function (global, require, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, dependencyMap) {},816,[]);
